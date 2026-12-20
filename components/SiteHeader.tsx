@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
@@ -11,49 +12,172 @@ const navItems = [
   { href: '/about', label: '关于' },
 ];
 
+// 移动端底部标签栏（5 个；「关于」放入顶部菜单）
+const dockItems = [
+  {
+    href: '/',
+    label: '首页',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V21h14V9.5" />
+      </svg>
+    ),
+  },
+  {
+    href: '/posts',
+    label: '文章',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5" />
+        <path d="M9 13h6M9 17h6" />
+      </svg>
+    ),
+  },
+  {
+    href: '/projects',
+    label: '作品集',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      </svg>
+    ),
+  },
+  {
+    href: '/moments',
+    label: '我的小窝',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+    ),
+  },
+  {
+    href: '/guestbook',
+    label: '留言板',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z" />
+      </svg>
+    ),
+  },
+];
+
+function isActive(pathname: string, href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const SearchIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
+
+const ThemeIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+
+const MenuIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+
 export default function SiteHeader() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // 首页（landing）是整屏封面，不显示导航
   if (pathname === '/') return null;
 
   return (
-    <header className="site-header">
-      <div className="nav-wrap">
-        <a href="/" className="brand">
-          Jovan He
-        </a>
-        <nav className="nav-links">
-          {navItems.map((item) => {
-            const active =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
+    <>
+      <header className="site-header">
+        <div className="nav-capsule">
+          <a href="/" className="brand">
+            Jovan He
+          </a>
+
+          <nav className="nav-links" aria-label="主导航">
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={active ? 'nav-link active' : 'nav-link'}
+                className={isActive(pathname, item.href) ? 'nav-link active' : 'nav-link'}
               >
                 {item.label}
               </a>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        {/* 全局中英切换按钮的预留位置（阶段 3 启用） */}
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="lang-toggle"
-            disabled
-            title="中英切换（开发中）"
-            aria-label="中英切换（开发中）"
-          >
-            中 / EN
-          </button>
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="nav-icon"
+              disabled
+              title="搜索（开发中）"
+              aria-label="搜索（开发中）"
+            >
+              {SearchIcon}
+            </button>
+            <button
+              type="button"
+              className="nav-icon"
+              disabled
+              title="主题切换（开发中）"
+              aria-label="主题切换（开发中）"
+            >
+              {ThemeIcon}
+            </button>
+            <button
+              type="button"
+              className="lang-toggle"
+              disabled
+              title="中英切换（开发中）"
+              aria-label="中英切换（开发中）"
+            >
+              中 / EN
+            </button>
+            <button
+              type="button"
+              className="nav-icon nav-menu-btn"
+              aria-label="打开菜单"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {MenuIcon}
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+
+        {menuOpen && (
+          <div className="mobile-menu" role="menu" aria-label="更多">
+            <a href="/about" role="menuitem" onClick={() => setMenuOpen(false)}>
+              关于
+            </a>
+          </div>
+        )}
+      </header>
+
+      <nav className="mobile-dock" aria-label="移动端导航">
+        {dockItems.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className={isActive(pathname, item.href) ? 'dock-item active' : 'dock-item'}
+          >
+            {item.icon}
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+    </>
   );
 }
