@@ -70,9 +70,6 @@ export default function PostsPage() {
         </section>
 
         <section>
-          <div className="section-bar">
-            <h2>最新文章</h2>
-          </div>
           <div className="article-grid">
             {demoPosts.map((p) => (
               <a key={p.id} href={`/posts/${p.id}`} className="article_item">

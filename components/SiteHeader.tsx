@@ -90,9 +90,15 @@ const MenuIcon = (
   </svg>
 );
 
+const CloseIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+);
+
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   // 首页（landing）是整屏封面，不显示导航
   if (pathname === '/') return null;
@@ -149,19 +155,59 @@ export default function SiteHeader() {
               type="button"
               className="nav-icon nav-menu-btn"
               aria-label="打开菜单"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen((v) => !v)}
             >
               {MenuIcon}
             </button>
           </div>
         </div>
 
-        {menuOpen && (
-          <div className="mobile-menu" role="menu" aria-label="更多">
-            <a href="/about" role="menuitem" onClick={() => setMenuOpen(false)}>
-              关于
-            </a>
+        {drawerOpen && (
+          <div className="nav-drawer-layer" role="presentation" onClick={() => setDrawerOpen(false)}>
+            <aside
+              className="nav-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="菜单"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="nav-drawer-head">
+                <span className="nav-drawer-brand">Jovan He</span>
+                <button
+                  type="button"
+                  className="nav-drawer-close"
+                  aria-label="关闭菜单"
+                  onClick={() => setDrawerOpen(false)}
+                >
+                  {CloseIcon}
+                </button>
+              </div>
+              <nav className="nav-drawer-nav" aria-label="侧栏导航">
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={isActive(pathname, item.href) ? 'nav-drawer-link active' : 'nav-drawer-link'}
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="nav-drawer-divider" />
+              <div className="nav-drawer-tools">
+                <button type="button" className="nav-drawer-tool" disabled>
+                  搜索（开发中）
+                </button>
+                <button type="button" className="nav-drawer-tool" disabled>
+                  主题切换（开发中）
+                </button>
+                <button type="button" className="nav-drawer-tool" disabled>
+                  中英切换（开发中）
+                </button>
+              </div>
+            </aside>
           </div>
         )}
       </header>
