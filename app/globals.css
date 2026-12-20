@@ -65,7 +65,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -515,6 +515,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr);
   gap: 24px;
+  align-items: start;
 }
 .content_left,
 .content_right {
@@ -522,6 +523,12 @@ button {
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+}
+/* 整列右侧栏吸顶：随左栏滚动时，整个右侧栏（含未来新增的任意卡片）始终贴在视口内 */
+.content_right {
+  position: sticky;
+  top: 80px;
+  align-self: start;
 }
 
 .section-bar {
@@ -644,8 +651,6 @@ button {
 
 /* ============ 右侧栏：关于我 ============ */
 .about {
-  position: sticky;
-  top: 80px;
   display: flex;
   flex-direction: column;
   align-items: center;
