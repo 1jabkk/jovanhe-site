@@ -260,8 +260,8 @@
 [data-theme^="light"] .article_cover,
 [data-theme^="light"] .latest_article_fallback {
   background:
-    radial-gradient(circle at 30% 30%, rgba(143, 157, 255, 0.18), transparent 60%),
-    linear-gradient(135deg, #ece7fa, #dcd2f0);
+    radial-gradient(circle at 30% 30%, rgba(255, 252, 246, 0.55), transparent 60%),
+    linear-gradient(135deg, #f6f0e3, #ece3d1);
 }
 [data-theme^="light"] .site-footer {
   background: linear-gradient(180deg, rgba(255, 252, 246, 0.5), rgba(242, 235, 224, 0.88));
@@ -278,6 +278,51 @@
 }
 [data-theme^="light"] .reply-cancel {
   background: rgba(60, 50, 30, 0.06);
+}
+/* 浅色下：组件统一米白暖褐（标签/徽章/格子/按钮/引用等去掉蓝紫与冷白） */
+[data-theme^="light"] .tag,
+[data-theme^="light"] .hero-badge,
+[data-theme^="light"] .about-pill,
+[data-theme^="light"] .about-chip {
+  background: rgba(60, 50, 30, 0.07);
+  border-color: rgba(60, 50, 30, 0.2);
+  color: var(--text);
+}
+[data-theme^="light"] .about-pill--dashed {
+  background: rgba(60, 50, 30, 0.05);
+}
+[data-theme^="light"] .about-stat,
+[data-theme^="light"] .about-facts > div,
+[data-theme^="light"] .about-link-row,
+[data-theme^="light"] .message-item,
+[data-theme^="light"] .about-placeholder {
+  background: rgba(60, 50, 30, 0.05);
+}
+[data-theme^="light"] .about-place {
+  background: rgba(60, 50, 30, 0.05);
+}
+[data-theme^="light"] .about-expand-btn,
+[data-theme^="light"] .about_contact_item,
+[data-theme^="light"] .btn-ghost,
+[data-theme^="light"] .nav-drawer-close,
+[data-theme^="light"] .nav-drawer-tool,
+[data-theme^="light"] .drawer-theme,
+[data-theme^="light"] .drawer-theme-mode {
+  background: rgba(60, 50, 30, 0.06);
+}
+[data-theme^="light"] .about-expand-btn:hover,
+[data-theme^="light"] .about_contact_item:hover,
+[data-theme^="light"] .about-link-row:hover,
+[data-theme^="light"] .btn-ghost:hover,
+[data-theme^="light"] .nav-drawer-close:hover,
+[data-theme^="light"] .drawer-theme-mode:hover {
+  background: rgba(60, 50, 30, 0.12);
+}
+[data-theme^="light"] .prose code {
+  background: rgba(60, 50, 30, 0.08);
+}
+[data-theme^="light"] .prose blockquote {
+  background: rgba(60, 50, 30, 0.04);
 }
 
 * {
