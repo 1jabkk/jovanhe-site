@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import RunningDays from '@/components/RunningDays';
 import RecentMessages from '@/components/RecentMessages';
+import PersonalizePanel from '@/components/PersonalizePanel';
 import I18n from '@/components/I18n';
 import { getPosts } from '@/lib/notion';
 
@@ -107,6 +108,8 @@ export default async function PostsPage() {
             </div>
           </div>
         </section>
+
+        <PersonalizePanel />
 
         <section className="side-card panel">
           <div className="side-card-title">
