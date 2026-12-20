@@ -1,98 +1,76 @@
 import type { Metadata } from 'next';
 import RunningDays from '@/components/RunningDays';
+import RecentMessages from '@/components/RecentMessages';
+import { getPosts } from '@/lib/notion';
 
 export const metadata: Metadata = {
   title: '随笔',
   description: 'Jovan He 的随笔：技术、生活与思考。',
 };
 
-const demoPosts = [
-  {
-    id: '1',
-    title: '我的第一篇博客：为什么用 Notion 建站',
-    summary: '为什么选择 Notion 当内容源，以及这套站是怎么跑起来的。',
-    date: '2026-12-19',
-    tags: ['技术', '思考'],
-    emoji: '📝',
-  },
-  {
-    id: '2',
-    title: '生活随笔：周末的咖啡馆',
-    summary: '周末在咖啡馆发呆，随手记下的一点生活片段。',
-    date: '2026-12-18',
-    tags: ['生活'],
-    emoji: '☕',
-  },
-  {
-    id: '3',
-    title: '前端性能优化小记',
-    summary: '从图片懒加载到字体优化，几个立竿见影的小技巧。',
-    date: '2026-12-17',
-    tags: ['技术'],
-    emoji: '⚡',
-  },
-];
+export default async function PostsPage() {
+  const posts = await getPosts();
+  const featured = posts[0] ?? null;
 
-const demoMessages = [
-  { id: 1, name: '访客甲', content: '网站很好看！期待更多文章。', time: '12-19' },
-  { id: 2, name: '路人乙', content: '二次元风格太棒了 🎉', time: '12-19' },
-];
-
-export default function PostsPage() {
   return (
     <div className="content" id="content">
       {/* —— 左侧主栏 —— */}
       <div className="content_left">
-        <section className="awesome_article panel">
-          <a className="latest_article_image" href="/posts">
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '4rem',
-                background:
-                  'radial-gradient(circle at 30% 30%, rgba(181,140,255,0.4), transparent 60%), linear-gradient(135deg, #232047, #1a1a30)',
-              }}
-            >
-              📝
-            </div>
-          </a>
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
-            <div className="side-card-title">置顶随笔</div>
-            {demoPosts.map((p) => (
-              <a key={p.id} href={`/posts/${p.id}`} style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
-                <div style={{ color: '#fff', fontSize: '15px', fontWeight: 600 }}>{p.title}</div>
-                <div className="muted" style={{ fontSize: '13px' }}>
-                  {p.date}
-                </div>
+        {featured && (
+          <section className="awesome_article panel">
+            <a className="latest_article_image" href={`/posts/${featured.id}`}>
+              {featured.cover ? (
+                <img src={featured.cover} alt={featured.title} />
+              ) : (
+                <div className="latest_article_fallback">📝</div>
+              )}
+            </a>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
+              <div className="side-card-title">置顶随笔</div>
+              <a href={`/posts/${featured.id}`} style={{ color: '#fff', fontSize: '19px', fontWeight: 600 }}>
+                {featured.title}
               </a>
-            ))}
-          </div>
-        </section>
+              {featured.summary ? (
+                <div className="muted" style={{ fontSize: '14px', lineHeight: 1.7 }}>
+                  {featured.summary}
+                </div>
+              ) : null}
+              <div className="muted" style={{ fontSize: '13px' }}>
+                {featured.date ?? ''}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section>
-          <div className="article-list">
-            {demoPosts.map((p) => (
-              <a key={p.id} href={`/posts/${p.id}`} className="article_item">
-                <div className="article_cover">{p.emoji}</div>
-                <div className="article_body">
-                  <div className="article_title">{p.title}</div>
-                  <div className="article_summary">{p.summary}</div>
-                  <div className="article_meta">
-                    <span>{p.date}</span>
-                    {p.tags.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
+          {posts.length === 0 ? (
+            <div className="article-empty panel">
+              <div className="article-empty-emoji">📝</div>
+              <div>还没有随笔。在 Notion 的「随笔」库里写一篇、把状态设为「已发布」，这里就会自动出现。</div>
+            </div>
+          ) : (
+            <div className="article-list">
+              {posts.map((p) => (
+                <a key={p.id} href={`/posts/${p.id}`} className="article_item">
+                  <div className="article_cover">
+                    {p.cover ? <img src={p.cover} alt="" /> : <span className="article_cover-emoji">📝</span>}
                   </div>
-                </div>
-              </a>
-            ))}
-          </div>
+                  <div className="article_body">
+                    <div className="article_title">{p.title}</div>
+                    {p.summary ? <div className="article_summary">{p.summary}</div> : null}
+                    <div className="article_meta">
+                      <span>{p.date ?? ''}</span>
+                      {p.tags.map((t) => (
+                        <span key={t} className="tag">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
         </section>
       </div>
 
@@ -120,15 +98,7 @@ export default function PostsPage() {
 
         <section className="side-card panel">
           <div className="side-card-title">最近留言</div>
-          {demoMessages.map((m) => (
-            <div key={m.id} className="message-item">
-              <div className="message-head">
-                <span className="message-name">{m.name}</span>
-                <span className="message-time">{m.time}</span>
-              </div>
-              <div className="message-text">{m.content}</div>
-            </div>
-          ))}
+          <RecentMessages />
           <div style={{ textAlign: 'center' }}>
             <a className="btn btn-ghost btn-sm" href="/guestbook">
               去留言板 →

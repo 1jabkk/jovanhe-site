@@ -590,6 +590,15 @@ button {
 .article_item:hover .article_cover {
   transform: scale(1.04);
 }
+.article_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.article_cover-emoji {
+  font-size: 4rem;
+}
 .article_body {
   flex: 1;
   min-width: 0;
@@ -630,6 +639,16 @@ button {
   color: var(--muted);
   font-size: 13px;
 }
+.article-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.article-empty-emoji {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
 
 /* 置顶文章（首页大卡片） */
 .awesome_article {
@@ -647,6 +666,17 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.latest_article_fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(181, 140, 255, 0.4), transparent 60%),
+    linear-gradient(135deg, #232047, #1a1a30);
 }
 
 /* ============ 右侧栏：关于我 ============ */
@@ -888,6 +918,22 @@ button {
 .msg-submit:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(104, 116, 255, 0.4);
+}
+.msg-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.msg-form-row .msg-submit {
+  margin-top: 0;
+}
+.msg-empty {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 /* ============ 页脚 ============ */

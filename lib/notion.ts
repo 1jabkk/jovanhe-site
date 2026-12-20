@@ -1,5 +1,5 @@
 import { Client, isFullPage } from '@notionhq/client';
-import type { Moment } from './types';
+import type { Moment, Post } from './types';
 
 // 站点统计（About 页用）：只统计「已发布」的文章
 export interface SiteStats {
@@ -181,6 +181,62 @@ export async function getMoments(): Promise<Moment[]> {
     );
   } catch (error) {
     console.warn('[notion] 读取动态失败：', error);
+    return [];
+  }
+}
+
+// 文章列表（随笔）：读「文章」库，只取「已发布」，按日期倒序
+export async function getPosts(): Promise<Post[]> {
+  const client = createNotionClient();
+  const databaseId = process.env.NOTION_DB_POSTS;
+  if (!client || !databaseId) return [];
+
+  try {
+    const pages: RawRecord[] = [];
+    let cursor: string | undefined;
+
+    do {
+      const response = await client.databases.query({
+        database_id: databaseId,
+        filter: { property: '状态', select: { equals: '已发布' } },
+        sorts: [{ property: '日期', direction: 'descending' }],
+        start_cursor: cursor,
+        page_size: 100,
+      });
+
+      for (const result of response.results) {
+        if (isFullPage(result)) pages.push(result as unknown as RawRecord);
+      }
+
+      cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
+    } while (cursor);
+
+    return pages.map((page) => {
+      const properties = (page.properties ?? {}) as RawRecord;
+
+      const title = richTextToPlain((properties['标题'] as RawRecord | undefined)?.title);
+      const summary = richTextToPlain((properties['摘要'] as RawRecord | undefined)?.rich_text);
+
+      const tagsProperty = properties['标签'] as RawRecord | undefined;
+      const tags = Array.isArray(tagsProperty?.multi_select)
+        ? (tagsProperty.multi_select as Array<{ name?: string }>)
+            .map((t) => t.name ?? '')
+            .filter(Boolean)
+        : [];
+
+      const coverProperty = properties['封面'] as RawRecord | undefined;
+      const coverFiles = Array.isArray(coverProperty?.files)
+        ? (coverProperty.files as RawRecord[])
+        : [];
+      const firstFile = coverFiles[0] as RawRecord | undefined;
+      const cover = firstFile?.file?.url ?? firstFile?.external?.url ?? null;
+
+      const date = (properties['日期'] as RawRecord | undefined)?.date?.start ?? null;
+
+      return { id: page.id as string, title, tags, summary, cover, date, contentHtml: '' };
+    });
+  } catch (error) {
+    console.warn('[notion] 读取文章列表失败：', error);
     return [];
   }
 }
