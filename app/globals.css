@@ -439,9 +439,9 @@ button {
   cursor: default;
 }
 
-/* 移动端「菜单」按钮与下拉面板（桌面默认隐藏） */
+/* 移动端「菜单」按钮与抽屉（桌面隐藏，仅移动端显示） */
 .nav-menu-btn {
-  display: inline-flex;
+  display: none;
 }
 .nav-drawer-layer {
   pointer-events: auto;
@@ -1845,6 +1845,9 @@ button {
   }
   .nav-links {
     display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
   }
   .nav-actions {
     border-left: none;
