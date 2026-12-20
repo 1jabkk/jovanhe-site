@@ -375,16 +375,14 @@ button {
   inset: 0;
   z-index: -10;
 }
-/* 壁纸层：透明/模糊滑块只作用于此 */
+/* 壁纸层：固定清晰，不受透明/模糊滑块影响 */
 .site-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background: #0b0f1e url("/images/MAKEBUZ.webp") center / cover no-repeat;
-  opacity: var(--bg-opacity);
-  filter: blur(var(--bg-blur));
 }
-/* 遮罩层：固定，不随透明/模糊滑块变 */
+/* 遮罩层：透明/模糊滑块作用于此（透明度=遮罩浓淡，模糊=模糊背后壁纸） */
 .site-bg::after {
   content: "";
   position: absolute;
@@ -393,11 +391,15 @@ button {
     linear-gradient(180deg, rgba(5, 8, 20, 0.35) 0%, rgba(5, 8, 20, 0.5) 55%, rgba(5, 8, 20, 0.7) 100%),
     radial-gradient(900px 400px at 80% -5%, rgba(181, 140, 255, 0.18), transparent 60%),
     radial-gradient(800px 400px at 10% 15%, rgba(143, 157, 255, 0.16), transparent 55%);
+  opacity: var(--bg-opacity);
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
 }
 /* 首页（landing）背景固定：不受背景透明/模糊滑块影响 */
-[data-page="home"] .site-bg::before {
+[data-page="home"] .site-bg::after {
   opacity: 1;
-  filter: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* ============ 顶部导航（悬浮胶囊 + 移动端底部标签栏） ============ */
