@@ -1767,143 +1767,217 @@ button {
 }
 
 /* ============================================================
-   动态页：朋友圈时间线（头像 / 相对时间 / 九宫格 / 评论）
+   动态页：树洞时间线（作者帖 + 嵌套回复，透明看背景）
    ============================================================ */
 .moments-shell {
-  max-width: 720px;
+  max-width: 760px;
 }
 .moments-tip {
-  margin: -6px 0 20px;
+  margin: -4px 0 22px;
   padding: 10px 16px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(143, 157, 255, 0.06);
+  background: rgba(143, 157, 255, 0.08);
   color: var(--muted);
   font-size: 13px;
   text-align: center;
 }
 .moments-empty {
-  padding: 34px 20px;
+  padding: 40px 20px;
   color: var(--faint);
   text-align: center;
 }
 .moments-feed {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 28px;
 }
-.moment-item {
-  padding: 18px 20px;
+
+.thread {
+  display: flex;
+  flex-direction: column;
 }
-.moment-head {
+.thread-post {
+  position: relative;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.thread-head {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.moment-avatar {
+.thread-avatar {
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  border-radius: 6px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-.moment-meta {
+.thread-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
-.moment-name {
-  color: #eef0ff;
+.thread-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f4f5ff;
   font-size: 15px;
   font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
-.moment-time {
-  color: var(--faint);
+.thread-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.thread-time {
+  color: var(--muted);
   font-size: 12px;
 }
-.moment-text {
-  margin: 12px 0 0;
-  color: #e6e9ff;
+.thread-content {
+  margin: 14px 0 10px;
+  color: #eef0ff;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-/* 评论 */
-.moment-comments {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+/* 回复区 */
+.thread-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
 }
-.moment-cmt-toggle {
-  padding: 0;
+.thread-reply {
+  position: relative;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.reply-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reply-avatar {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(143, 157, 255, 0.22);
+  color: #dfe3ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.reply-name {
+  color: #cdd4ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.reply-time {
+  color: var(--faint);
+  font-size: 11px;
+}
+.reply-link {
+  margin-left: auto;
+  padding: 0 2px;
   border: none;
   background: none;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
 }
-.moment-cmt-toggle:hover {
+.reply-link:hover {
   color: #c7d0ff;
+  text-decoration: underline;
 }
-.comment-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+.reply-link--post {
+  margin-top: 2px;
+  margin-left: 0;
 }
-.comment-empty {
-  color: var(--faint);
-  font-size: 13px;
-}
-.comment-item {
-  display: flex;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.comment-name {
-  flex: 0 0 auto;
-  color: #c7d0ff;
-  font-weight: 600;
-}
-.comment-content {
+.reply-content {
+  margin: 6px 0 2px;
   color: #e6e9ff;
+  font-size: 14px;
+  line-height: 1.7;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
-.comment-form {
+.reply-to {
+  color: #aeb7ff;
+  margin-right: 6px;
+}
+
+/* 评论表单（透明） */
+.reply-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(11, 15, 30, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
-.comment-name-input,
-.comment-textarea {
+.reply-name-input,
+.reply-textarea {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #e6e9ff;
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef0ff;
   font-size: 13px;
   outline: none;
 }
-.comment-name-input:focus,
-.comment-textarea:focus {
+.reply-name-input:focus,
+.reply-textarea:focus {
   border-color: var(--accent);
 }
-.comment-textarea {
+.reply-textarea {
   min-height: 64px;
   resize: vertical;
 }
-.comment-submit {
-  align-self: flex-end;
+.reply-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+.reply-cancel {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.reply-cancel:hover {
+  color: #fff;
+  border-color: var(--line-strong);
 }
 .comment-msg {
-  color: var(--faint);
+  margin-top: 12px;
+  color: var(--muted);
   font-size: 12px;
 }
 .honeypot {
@@ -1912,4 +1986,14 @@ button {
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .thread-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .thread-content {
+    font-size: 14px;
+  }
 }
