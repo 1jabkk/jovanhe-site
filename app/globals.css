@@ -584,7 +584,7 @@ button {
   inset: 0;
   right: min(320px, 86vw);
   z-index: 120;
-  background: rgba(5, 8, 20, 0.55);
+  background: transparent;
 }
 .nav-drawer {
   position: fixed;
