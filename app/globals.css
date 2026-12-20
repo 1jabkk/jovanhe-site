@@ -1709,3 +1709,59 @@ button {
     padding: 22px 20px;
   }
 }
+
+/* —— 友链页 · 本站信息卡 —— */
+.site-info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+.site-info-avatar {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+}
+.site-info-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.site-info-name {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: normal;
+}
+.site-info-url {
+  margin: 2px 0 0;
+  color: var(--accent);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.site-info-desc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.site-info-copy {
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .site-info-card {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .site-info-body {
+    flex: 1 1 100%;
+  }
+  .site-info-copy {
+    width: 100%;
+  }
+}

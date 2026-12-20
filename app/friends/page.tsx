@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { friends } from '@/lib/friends';
+import SiteInfoCard from '@/components/SiteInfoCard';
 
 export const metadata: Metadata = {
   title: '友链',
@@ -14,6 +15,8 @@ export default function FriendsPage() {
         <h1 className="page-head-title">友链</h1>
         <p className="page-head-sub">这里放我常逛的、也喜欢的朋友们。欢迎来交换友链。</p>
       </header>
+
+      <SiteInfoCard />
 
       {friends.length === 0 ? (
         <div className="panel friends-empty">
