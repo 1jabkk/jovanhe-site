@@ -5,7 +5,7 @@ import { useTheme } from '@/components/ThemeProvider';
 import { useLang } from '@/components/LanguageProvider';
 
 export default function PersonalizePanel() {
-  const { hue, sat, setHue, setSat } = useTheme();
+  const { hue, sat, setHue, setSat, bgOpacity, bgBlur, setBgOpacity, setBgBlur } = useTheme();
   const { lang } = useLang();
   const wheelRef = useRef<HTMLDivElement>(null);
 
@@ -54,6 +54,34 @@ export default function PersonalizePanel() {
         }}
       >
         <span className="hue-wheel-knob" style={{ left: `${knobX}%`, top: `${knobY}%`, backgroundColor: knobColor }} />
+      </div>
+
+      {/* 两个遮罩分别管：透明度 = 遮罩浓淡，模糊度 = 壁纸模糊 */}
+      <div className="drawer-slider">
+        <div className="drawer-slider-row">
+          <span className="drawer-slider-label">{lang === 'zh' ? '透明度' : 'Opacity'}</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={bgOpacity}
+            onChange={(e) => setBgOpacity(parseFloat(e.target.value))}
+          />
+          <span className="drawer-slider-val">{Math.round(bgOpacity * 100)}%</span>
+        </div>
+        <div className="drawer-slider-row">
+          <span className="drawer-slider-label">{lang === 'zh' ? '模糊度' : 'Blur'}</span>
+          <input
+            type="range"
+            min={0}
+            max={30}
+            step={1}
+            value={bgBlur}
+            onChange={(e) => setBgBlur(parseFloat(e.target.value))}
+          />
+          <span className="drawer-slider-val">{bgBlur}px</span>
+        </div>
       </div>
     </section>
   );

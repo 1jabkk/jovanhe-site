@@ -291,7 +291,14 @@ button {
   inset: 0;
   background: #0b0f1e url("/images/MAKEBUZ.webp") center / cover no-repeat;
 }
-/* 遮罩层：透明/模糊滑块作用于此（透明度=遮罩浓淡，模糊=模糊背后壁纸） */
+/* 模糊遮罩层：只模糊背后壁纸，由「模糊度」滑块控制 */
+.site-bg-blur {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+}
+/* 透明度遮罩层：深色渐变 + 光晕，由「透明度」滑块控制 */
 .site-bg::after {
   content: "";
   position: absolute;
@@ -301,12 +308,12 @@ button {
     radial-gradient(900px 400px at 80% -5%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
     radial-gradient(800px 400px at 10% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%);
   opacity: var(--bg-opacity);
-  backdrop-filter: blur(var(--bg-blur));
-  -webkit-backdrop-filter: blur(var(--bg-blur));
 }
-/* 首页（landing）背景固定：不受背景透明/模糊滑块影响 */
+/* 首页（landing）背景固定：不受透明/模糊滑块影响 */
 [data-page="home"] .site-bg::after {
   opacity: 1;
+}
+[data-page="home"] .site-bg-blur {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }

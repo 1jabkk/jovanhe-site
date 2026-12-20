@@ -25,7 +25,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider>
           <LanguageProvider>
-            <div className="site-bg" aria-hidden="true" />
+            <div className="site-bg" aria-hidden="true">
+              <span className="site-bg-blur" />
+            </div>
             <CursorGlow />
             <SiteHeader />
             <main>{children}</main>
