@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/', label: '首页' },
   { href: '/posts', label: '文章' },
-  { href: '/projects', label: '作品集' },
   { href: '/friends', label: '友链' },
   { href: '/moments', label: '我的小窝' },
   { href: '/guestbook', label: '留言板' },
@@ -33,16 +32,6 @@ const dockItems = [
         <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
         <path d="M14 3v5h5" />
         <path d="M9 13h6M9 17h6" />
-      </svg>
-    ),
-  },
-  {
-    href: '/projects',
-    label: '作品集',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
       </svg>
     ),
   },
