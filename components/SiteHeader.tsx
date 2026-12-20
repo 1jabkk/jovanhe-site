@@ -6,9 +6,9 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/', label: '首页' },
   { href: '/posts', label: '文章' },
-  { href: '/friends', label: '友链' },
   { href: '/moments', label: '我的小窝' },
   { href: '/guestbook', label: '留言板' },
+  { href: '/friends', label: '友链' },
   { href: '/about', label: '关于' },
 ];
 
@@ -36,16 +36,6 @@ const dockItems = [
     ),
   },
   {
-    href: '/friends',
-    label: '友链',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-      </svg>
-    ),
-  },
-  {
     href: '/moments',
     label: '我的小窝',
     icon: (
@@ -60,6 +50,16 @@ const dockItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z" />
+      </svg>
+    ),
+  },
+  {
+    href: '/friends',
+    label: '友链',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
     ),
   },
