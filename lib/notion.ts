@@ -67,6 +67,34 @@ async function countPageWords(client: Client, blockId: string): Promise<number> 
   return total;
 }
 
+// 读取页面正文：blocks 纯文本，多段用换行连接（含嵌套子块，图片块取 caption）
+async function getPageText(client: Client, blockId: string): Promise<string> {
+  const lines: string[] = [];
+  let cursor: string | undefined;
+
+  do {
+    const response = await client.blocks.children.list({
+      block_id: blockId,
+      start_cursor: cursor,
+      page_size: 100,
+    });
+
+    for (const result of response.results) {
+      const block = result as unknown as RawRecord;
+      const text = blockToText(block);
+      if (text.trim()) lines.push(text);
+      if (block.has_children && typeof block.id === 'string') {
+        const childText = await getPageText(client, block.id);
+        if (childText.trim()) lines.push(childText);
+      }
+    }
+
+    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
+  } while (cursor);
+
+  return lines.join('\n');
+}
+
 export async function getSiteStats(): Promise<SiteStats | null> {
   const client = createNotionClient();
   const databaseId = process.env.NOTION_DB_POSTS;
@@ -138,17 +166,19 @@ export async function getMoments(): Promise<Moment[]> {
       cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
     } while (cursor);
 
-    return pages.map((page) => {
-      const properties = (page.properties ?? {}) as RawRecord;
+    return Promise.all(
+      pages.map(async (page) => {
+        const properties = (page.properties ?? {}) as RawRecord;
 
-      const titleProperty = properties['内容'] as RawRecord | undefined;
-      const content = richTextToPlain(titleProperty?.title);
+        // 正文 = 页面 body blocks（「内容」是页面标题，不作为正文）
+        const content = await getPageText(client, page.id as string);
 
-      const dateProperty = properties['日期'] as RawRecord | undefined;
-      const date: string | null = dateProperty?.date?.start ?? null;
+        const dateProperty = properties['日期'] as RawRecord | undefined;
+        const date: string | null = dateProperty?.date?.start ?? null;
 
-      return { id: page.id as string, content, date };
-    });
+        return { id: page.id as string, content, date };
+      }),
+    );
   } catch (error) {
     console.warn('[notion] 读取动态失败：', error);
     return [];
