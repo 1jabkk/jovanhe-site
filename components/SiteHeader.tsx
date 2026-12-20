@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/', label: '首页' },
   { href: '/posts', label: '文章' },
-  { href: '/moments', label: '我的小窝' },
+  { href: '/moments', label: '动态' },
   { href: '/guestbook', label: '留言板' },
   { href: '/friends', label: '友链' },
   { href: '/about', label: '关于' },
@@ -37,7 +37,7 @@ const dockItems = [
   },
   {
     href: '/moments',
-    label: '我的小窝',
+    label: '动态',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />

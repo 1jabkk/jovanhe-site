@@ -9,7 +9,7 @@ export default function MomentsPage() {
   return (
     <div className="page-shell" style={{ maxWidth: '760px' }}>
       <div className="section-bar">
-        <h2>我的小窝</h2>
+        <h2>动态</h2>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {demoMoments.map((m) => (
