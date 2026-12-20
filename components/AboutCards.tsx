@@ -39,7 +39,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       >
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">Profile</p>
             <h2 className="about-card-title">{t('个人档案', 'Profile')}</h2>
           </div>
           <span className="about-pill">Jovan He</span>
@@ -102,7 +101,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--stats">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">Statistics</p>
             <h2 className="about-card-title">{t('运行统计', 'Statistics')}</h2>
           </div>
         </div>
@@ -135,7 +133,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--info">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">Site</p>
             <h2 className="about-card-title">{t('本站信息', 'About this site')}</h2>
           </div>
         </div>
@@ -175,7 +172,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--contact">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">Contact</p>
             <h2 className="about-card-title">{t('联系我', 'Contact')}</h2>
           </div>
         </div>
@@ -209,7 +205,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--place">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">Location</p>
             <h2 className="about-card-title">{t('坐标', 'Location')}</h2>
           </div>
         </div>
@@ -227,7 +222,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--article about-card--site">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">About this site</p>
             <h2 className="about-card-title">{t('关于本站', 'About this site')}</h2>
           </div>
           <span className="about-pill about-pill--dashed">{t('待补充', 'Coming soon')}</span>
@@ -260,7 +254,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       <section className="about-card about-card--article about-card--me">
         <div className="about-card-head">
           <div>
-            <p className="about-card-eyebrow">About me</p>
             <h2 className="about-card-title">{t('关于我', 'About me')}</h2>
           </div>
           <span className="about-pill about-pill--dashed">{t('待补充', 'Coming soon')}</span>
