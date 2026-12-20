@@ -1,5 +1,6 @@
 import FooterInner from '@/components/FooterInner';
 import Typewriter from '@/components/Typewriter';
+import I18n from '@/components/I18n';
 
 export default function LandingPage() {
   return (
@@ -12,21 +13,26 @@ export default function LandingPage() {
             <Typewriter />
           </p>
           <p className="landing-sub">
-            这里记录我的文章、生活片段，以及正在学习和创造的东西。
+            <I18n
+              zh="这里记录我的文章、生活片段，以及正在学习和创造的东西。"
+              en="Here I record my writing, bits of life, and the things I'm learning and creating."
+            />
           </p>
 
           <div className="landing-cta-row">
             <a className="landing-cta landing-cta-primary" href="/posts">
-              查看博客 <span aria-hidden="true">→</span>
+              <I18n zh="查看博客" en="View posts" /> <span aria-hidden="true">→</span>
             </a>
             <a className="landing-cta landing-cta-ghost" href="/about">
-              关于我
+              <I18n zh="关于我" en="About me" />
             </a>
           </div>
         </div>
 
         <div className="landing-foot">
-          <span className="landing-motto">保持创造 · 无限进步</span>
+          <span className="landing-motto">
+            <I18n zh="保持创造 · 无限进步" en="Keep creating · endless progress" />
+          </span>
         </div>
       </section>
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { useLang } from '@/components/LanguageProvider';
 
 interface Msg {
   id: number;
@@ -21,6 +22,7 @@ function fmtTime(iso: string): string {
 }
 
 export default function Guestbook() {
+  const { lang } = useLang();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [name, setName] = useState('');
@@ -51,16 +53,16 @@ export default function Guestbook() {
     setFeedback('');
 
     const { error } = await supabase.from('messages').insert({
-      name: name.trim() || '匿名',
+      name: name.trim() || (lang === 'zh' ? '匿名' : 'Anonymous'),
       content: text,
     });
 
     if (error) {
-      setFeedback('发送失败，请稍后再试');
+      setFeedback(lang === 'zh' ? '发送失败，请稍后再试' : 'Failed to send, try again later');
       console.warn('[guestbook] 提交失败：', error);
     } else {
       setContent('');
-      setFeedback('已发送 ✓');
+      setFeedback(lang === 'zh' ? '已发送 ✓' : 'Sent ✓');
       await load();
     }
     setSubmitting(false);
@@ -84,26 +86,32 @@ export default function Guestbook() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={24}
-          placeholder="你的昵称（可选）"
+          placeholder={lang === 'zh' ? '你的昵称（可选）' : 'Your name (optional)'}
         />
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           maxLength={500}
-          placeholder="写下你的留言…（纯文本，暂不支持链接）"
+          placeholder={lang === 'zh' ? '写下你的留言…（纯文本，暂不支持链接）' : 'Leave a message… (plain text, links not supported yet)'}
         />
         <div className="msg-form-row">
           <span className="comment-msg">{feedback}</span>
           <button className="msg-submit" type="button" onClick={submit} disabled={submitting}>
-            {submitting ? '发送中…' : '发送留言'}
+            {submitting
+              ? lang === 'zh'
+                ? '发送中…'
+                : 'Sending…'
+              : lang === 'zh'
+                ? '发送留言'
+                : 'Send'}
           </button>
         </div>
       </div>
 
       {!loaded ? (
-        <div className="msg-empty">加载中…</div>
+        <div className="msg-empty">{lang === 'zh' ? '加载中…' : 'Loading…'}</div>
       ) : messages.length === 0 ? (
-        <div className="msg-empty">还没有留言，来抢沙发～</div>
+        <div className="msg-empty">{lang === 'zh' ? '还没有留言，来抢沙发～' : 'No messages yet — be the first!'}</div>
       ) : (
         messages.map((m) => (
           <div key={m.id} className="message-item">

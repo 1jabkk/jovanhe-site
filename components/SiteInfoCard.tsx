@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import { siteInfo } from '@/lib/friends';
+import { useLang } from '@/components/LanguageProvider';
 
 export default function SiteInfoCard() {
+  const { lang } = useLang();
   const [copied, setCopied] = useState(false);
 
   const avatarUrl = siteInfo.avatar.startsWith('http')
@@ -11,10 +13,10 @@ export default function SiteInfoCard() {
     : `${siteInfo.url.replace(/\/$/, '')}${siteInfo.avatar}`;
 
   const copyText = [
-    `名称：${siteInfo.name}`,
-    `网址：${siteInfo.url}`,
-    `头像：${avatarUrl}`,
-    `简介：${siteInfo.description}`,
+    `${lang === 'zh' ? '名称' : 'Name'}：${siteInfo.name}`,
+    `${lang === 'zh' ? '网址' : 'URL'}：${siteInfo.url}`,
+    `${lang === 'zh' ? '头像' : 'Avatar'}：${avatarUrl}`,
+    `${lang === 'zh' ? '简介' : 'Description'}：${siteInfo.description}`,
   ].join('\n');
 
   const onCopy = async () => {
@@ -43,7 +45,13 @@ export default function SiteInfoCard() {
         <p className="site-info-desc">{siteInfo.description}</p>
       </div>
       <button type="button" className="btn btn-ghost btn-sm site-info-copy" onClick={onCopy}>
-        {copied ? '已复制 ✓' : '复制信息'}
+        {copied
+          ? lang === 'zh'
+            ? '已复制 ✓'
+            : 'Copied ✓'
+          : lang === 'zh'
+            ? '复制信息'
+            : 'Copy info'}
       </button>
     </section>
   );

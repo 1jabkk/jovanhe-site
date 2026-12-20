@@ -4,6 +4,7 @@ import '@/app/globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ThemeProvider from '@/components/ThemeProvider';
+import LanguageProvider from '@/components/LanguageProvider';
 
 export const metadata: Metadata = {
   title: {
@@ -22,10 +23,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider>
-          <div className="site-bg" aria-hidden="true" />
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
+          <LanguageProvider>
+            <div className="site-bg" aria-hidden="true" />
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

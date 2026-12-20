@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import I18n from '@/components/I18n';
 
 interface Msg {
   id: number;
@@ -41,10 +42,10 @@ export default function RecentMessages() {
   }, []);
 
   if (!loaded) {
-    return <div className="muted" style={{ fontSize: '13px' }}>加载中…</div>;
+    return <div className="muted" style={{ fontSize: '13px' }}><I18n zh="加载中…" en="Loading…" /></div>;
   }
   if (messages.length === 0) {
-    return <div className="muted" style={{ fontSize: '13px' }}>还没有留言。</div>;
+    return <div className="muted" style={{ fontSize: '13px' }}><I18n zh="还没有留言。" en="No messages yet." /></div>;
   }
 
   return (

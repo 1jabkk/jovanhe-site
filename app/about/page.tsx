@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import AboutCards from '@/components/AboutCards';
+import I18n from '@/components/I18n';
 import { getSiteStats } from '@/lib/notion';
 
 export const metadata: Metadata = {
@@ -14,8 +15,12 @@ export default async function AboutPage() {
     <div className="page-shell about-page">
       <header className="about-head">
         <p className="about-head-eyebrow">About</p>
-        <h1 className="about-head-title">关于</h1>
-        <p className="about-head-sub">一点个人档案，几件关于本站的小事。</p>
+        <h1 className="about-head-title">
+          <I18n zh="关于" en="About" />
+        </h1>
+        <p className="about-head-sub">
+          <I18n zh="一点个人档案，几件关于本站的小事。" en="A little profile, and a few notes about this site." />
+        </p>
       </header>
 
       <AboutCards stats={stats} />

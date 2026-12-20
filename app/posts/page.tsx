@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import RunningDays from '@/components/RunningDays';
 import RecentMessages from '@/components/RecentMessages';
+import I18n from '@/components/I18n';
 import { getPosts } from '@/lib/notion';
 
 export const metadata: Metadata = {
@@ -26,8 +27,10 @@ export default async function PostsPage() {
               )}
             </a>
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
-              <div className="side-card-title">置顶随笔</div>
-              <a href={`/posts/${featured.id}`} style={{ color: '#fff', fontSize: '19px', fontWeight: 600 }}>
+              <div className="side-card-title">
+                <I18n zh="置顶随笔" en="Pinned post" />
+              </div>
+              <a href={`/posts/${featured.id}`} style={{ color: 'var(--text-hi)', fontSize: '19px', fontWeight: 600 }}>
                 {featured.title}
               </a>
               {featured.summary ? (
@@ -46,7 +49,12 @@ export default async function PostsPage() {
           {posts.length === 0 ? (
             <div className="article-empty panel">
               <div className="article-empty-emoji">📝</div>
-              <div>还没有随笔。在 Notion 的「随笔」库里写一篇、把状态设为「已发布」，这里就会自动出现。</div>
+              <div>
+                <I18n
+                  zh="还没有随笔。在 Notion 的「随笔」库里写一篇、把状态设为「已发布」，这里就会自动出现。"
+                  en="No posts yet. Write one in the Notion “随笔” database, set its status to “已发布”, and it will appear here automatically."
+                />
+              </div>
             </div>
           ) : (
             <div className="article-list">
@@ -81,13 +89,17 @@ export default async function PostsPage() {
             <img src="/images/avatar.jpg" alt="头像" />
           </div>
           <div className="about_name">Jovan He</div>
-          <div className="about_quote">保持创造，无限进步</div>
+          <div className="about_quote">
+            <I18n zh="保持创造，无限进步" en="Keep creating, endless progress" />
+          </div>
           <div className="about_line" />
           <div className="about_contact">
-            <div className="about_contact_title">联系我</div>
+            <div className="about_contact_title">
+              <I18n zh="联系我" en="Contact me" />
+            </div>
             <div className="about_contact_box">
               <a className="about_contact_item" href="mailto:399104054@qq.com">
-                📧 邮箱
+                📧 <I18n zh="邮箱" en="Email" />
               </a>
               <a className="about_contact_item" href="https://github.com/1jabkk">
                 🐙 GitHub
@@ -97,25 +109,35 @@ export default async function PostsPage() {
         </section>
 
         <section className="side-card panel">
-          <div className="side-card-title">最近留言</div>
+          <div className="side-card-title">
+            <I18n zh="最近留言" en="Recent messages" />
+          </div>
           <RecentMessages />
           <div style={{ textAlign: 'center' }}>
             <a className="btn btn-ghost btn-sm" href="/guestbook">
-              去留言板 →
+              <I18n zh="去留言板 →" en="Go to guestbook →" />
             </a>
           </div>
         </section>
 
         <section className="side-card panel">
-          <div className="side-card-title">网站状态</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
-            <span className="muted">状态</span>
-            <span style={{ color: '#8fe3b0' }}>● 运行中</span>
+          <div className="side-card-title">
+            <I18n zh="网站状态" en="Site status" />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
-            <span className="muted">网站已经运行了</span>
-            <span style={{ color: '#fff' }}>
-              <RunningDays /> 天
+            <span className="muted">
+              <I18n zh="状态" en="Status" />
+            </span>
+            <span style={{ color: '#8fe3b0' }}>
+              ● <I18n zh="运行中" en="Running" />
+            </span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
+            <span className="muted">
+              <I18n zh="网站已经运行了" en="Site has been running for" />
+            </span>
+            <span style={{ color: 'var(--text-hi)' }}>
+              <RunningDays /> <I18n zh="天" en="days" />
             </span>
           </div>
         </section>

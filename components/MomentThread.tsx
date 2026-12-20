@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Moment } from '@/lib/types';
 import RelativeTime from './RelativeTime';
+import { useLang } from '@/components/LanguageProvider';
 
 interface CommentRow {
   id: number;
@@ -43,6 +44,7 @@ function formatMomentDate(iso: string | null | undefined): string {
 }
 
 export default function MomentThread({ moment }: { moment: Moment }) {
+  const { lang } = useLang();
   const [rows, setRows] = useState<CommentRow[]>([]);
   const [target, setTarget] = useState<ReplyTarget | null>(null);
   const [name, setName] = useState('');
@@ -80,12 +82,12 @@ export default function MomentThread({ moment }: { moment: Moment }) {
       moment_id: moment.id,
       parent_id: parentId,
       reply_to: replyTo,
-      name: name.trim() || '匿名',
+      name: name.trim() || (lang === 'zh' ? '匿名' : 'Anonymous'),
       content: text,
     });
     if (error) {
       console.warn('[moments] 评论发布失败', error.message);
-      setMsg('发布失败，请稍后再试');
+      setMsg(lang === 'zh' ? '发布失败，请稍后再试' : 'Failed to publish, try again later');
       setSubmitting(false);
       return;
     }
@@ -94,7 +96,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
     setWebsite('');
     setTarget(null);
     setSubmitting(false);
-    setMsg('已发布');
+    setMsg(lang === 'zh' ? '已发布' : 'Published');
     await load();
   };
 
@@ -105,7 +107,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         maxLength={24}
-        placeholder="昵称（可选）"
+        placeholder={lang === 'zh' ? '昵称（可选）' : 'Name (optional)'}
       />
       <textarea
         className="reply-textarea"
@@ -124,10 +126,10 @@ export default function MomentThread({ moment }: { moment: Moment }) {
       />
       <div className="reply-form-actions">
         <button className="reply-cancel" onClick={() => setTarget(null)} disabled={submitting}>
-          取消
+          {lang === 'zh' ? '取消' : 'Cancel'}
         </button>
         <button className="btn" onClick={submit} disabled={submitting || !content.trim()}>
-          {submitting ? '发布中…' : '发布'}
+          {submitting ? (lang === 'zh' ? '发布中…' : 'Publishing…') : lang === 'zh' ? '发布' : 'Publish'}
         </button>
       </div>
     </div>
@@ -152,14 +154,18 @@ export default function MomentThread({ moment }: { moment: Moment }) {
               className="reply-link"
               onClick={() => setTarget({ kind: 'comment', id: n.id, name: n.name })}
             >
-              回复
+              {lang === 'zh' ? '回复' : 'Reply'}
             </button>
           </div>
           <p className="reply-content">
-            {n.reply_to ? <span className="reply-to">回复 @{n.reply_to}：</span> : null}
+            {n.reply_to ? (
+              <span className="reply-to">
+                {lang === 'zh' ? '回复' : 'Reply to'} @{n.reply_to}：
+              </span>
+            ) : null}
             {n.content}
           </p>
-          {isActive ? replyForm(`回复 @${n.name}`) : null}
+          {isActive ? replyForm(`${lang === 'zh' ? '回复' : 'Reply to'} @${n.name}`) : null}
           {n.children.length > 0 ? renderReplies(n.children, depth + 1) : null}
         </div>
       );
@@ -174,7 +180,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
           <img className="thread-avatar" src="/images/avatar.jpg" alt="Jovan He" />
           <div className="thread-meta">
             <div className="thread-name">
-              Jovan He <span className="thread-badge">作者</span>
+              Jovan He <span className="thread-badge">{lang === 'zh' ? '作者' : 'Author'}</span>
             </div>
             <div className="thread-time">{formatMomentDate(moment.date)}</div>
           </div>
@@ -183,10 +189,10 @@ export default function MomentThread({ moment }: { moment: Moment }) {
         {moment.content ? <p className="thread-content">{moment.content}</p> : null}
 
         <button className="reply-link reply-link--post" onClick={() => setTarget({ kind: 'post' })}>
-          回复
+          {lang === 'zh' ? '回复' : 'Reply'}
         </button>
 
-        {target?.kind === 'post' ? replyForm('写下你的评论…') : null}
+        {target?.kind === 'post' ? replyForm(lang === 'zh' ? '写下你的评论…' : 'Write a comment…') : null}
       </div>
 
       {tree.length > 0 ? <div className="thread-replies">{renderReplies(tree, 0)}</div> : null}
