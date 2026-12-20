@@ -250,6 +250,35 @@
 [data-theme^="light"] .lang-toggle:hover:not(:disabled) {
   background: rgba(60, 50, 30, 0.12);
 }
+/* 深色背景元素在浅色下的适配 */
+[data-theme^="light"] .about-card {
+  background: linear-gradient(160deg, rgba(255, 252, 246, 0.9), rgba(242, 235, 224, 0.82));
+}
+[data-theme^="light"] .article_item {
+  background: linear-gradient(180deg, var(--card), rgba(242, 235, 224, 0.9));
+}
+[data-theme^="light"] .article_cover,
+[data-theme^="light"] .latest_article_fallback {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(143, 157, 255, 0.18), transparent 60%),
+    linear-gradient(135deg, #ece7fa, #dcd2f0);
+}
+[data-theme^="light"] .site-footer {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.5), rgba(242, 235, 224, 0.88));
+}
+[data-theme^="light"] .about-profile-avatar img {
+  border-color: rgba(242, 235, 224, 0.95);
+}
+[data-theme^="light"] .reply-form {
+  background: rgba(255, 252, 246, 0.4);
+}
+[data-theme^="light"] .reply-name-input,
+[data-theme^="light"] .reply-textarea {
+  background: rgba(60, 50, 30, 0.06);
+}
+[data-theme^="light"] .reply-cancel {
+  background: rgba(60, 50, 30, 0.06);
+}
 
 * {
   margin: 0;
