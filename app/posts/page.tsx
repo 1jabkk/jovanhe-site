@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import RunningDays from '@/components/RunningDays';
 
 export const metadata: Metadata = {
-  title: '文章',
-  description: 'Jovan He 的文章列表：技术、生活与思考。',
+  title: '随笔',
+  description: 'Jovan He 的随笔：技术、生活与思考。',
 };
 
 const demoPosts = [
@@ -61,7 +61,7 @@ export default function PostsPage() {
             </div>
           </a>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
-            <div className="side-card-title">置顶文章</div>
+            <div className="side-card-title">置顶随笔</div>
             {demoPosts.map((p) => (
               <a key={p.id} href={`/posts/${p.id}`} style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
                 <div style={{ color: '#fff', fontSize: '15px', fontWeight: 600 }}>{p.title}</div>
