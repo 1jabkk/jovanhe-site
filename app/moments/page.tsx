@@ -23,17 +23,19 @@ export default async function MomentsPage() {
         <I18n zh="在 Notion 里写一条动态，网站会自动更新。" en="Write a moment in Notion and it updates here automatically." />
       </div>
 
-      {moments.length === 0 ? (
-        <div className="moments-empty">
-          <I18n zh="还没有动态，去 Notion 写一条吧。" en="No moments yet — write one in Notion." />
-        </div>
-      ) : (
-        <div className="moments-feed">
-          {moments.map((moment) => (
-            <MomentThread key={moment.id} moment={moment} />
-          ))}
-        </div>
-      )}
+      <div className="panel moments-panel">
+        {moments.length === 0 ? (
+          <div className="moments-empty">
+            <I18n zh="还没有动态，去 Notion 写一条吧。" en="No moments yet — write one in Notion." />
+          </div>
+        ) : (
+          <div className="moments-feed">
+            {moments.map((moment) => (
+              <MomentThread key={moment.id} moment={moment} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

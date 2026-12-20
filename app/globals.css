@@ -679,6 +679,10 @@ button {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+.moments-panel,
+.guestbook-panel {
+  padding: 24px 26px;
+}
 
 .btn {
   display: inline-flex;

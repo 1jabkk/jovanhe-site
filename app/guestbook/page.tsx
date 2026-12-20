@@ -15,7 +15,9 @@ export default function GuestbookPage() {
           <I18n zh="留言板" en="Guestbook" />
         </h2>
       </div>
-      <Guestbook />
+      <div className="panel guestbook-panel">
+        <Guestbook />
+      </div>
     </div>
   );
 }
