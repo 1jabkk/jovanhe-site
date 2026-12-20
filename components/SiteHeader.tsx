@@ -198,9 +198,6 @@ export default function SiteHeader() {
               <div className="nav-drawer-divider" />
               <div className="nav-drawer-tools">
                 <button type="button" className="nav-drawer-tool" disabled>
-                  搜索（开发中）
-                </button>
-                <button type="button" className="nav-drawer-tool" disabled>
                   主题切换（开发中）
                 </button>
                 <button type="button" className="nav-drawer-tool" disabled>

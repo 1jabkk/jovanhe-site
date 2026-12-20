@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import RunningDays from '@/components/RunningDays';
 
 export const metadata: Metadata = {
   title: '文章',
@@ -147,12 +148,14 @@ export default function PostsPage() {
         <section className="side-card panel">
           <div className="side-card-title">网站状态</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
-            <span className="muted">文章</span>
-            <span style={{ color: '#fff' }}>{demoPosts.length} 篇</span>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
             <span className="muted">状态</span>
             <span style={{ color: '#8fe3b0' }}>● 运行中</span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
+            <span className="muted">网站已经运行了</span>
+            <span style={{ color: '#fff' }}>
+              <RunningDays /> 天
+            </span>
           </div>
         </section>
       </aside>
