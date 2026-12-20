@@ -702,34 +702,6 @@ button {
   backdrop-filter: blur(12px);
 }
 
-/* ============ 鼠标跟随细边框（spotlight border，参考 linear.dev） ============ */
-[data-spotlight] {
-  position: relative;
-}
-[data-spotlight]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 50%),
-    var(--accent) 0%,
-    color-mix(in srgb, var(--accent) 50%, transparent) 42%,
-    color-mix(in srgb, var(--accent) 24%, transparent) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0.5;
-  transition: opacity 0.25s ease;
-}
-[data-spotlight]:hover::before {
-  opacity: 1;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -935,12 +907,13 @@ button {
   align-items: stretch;
   min-height: 200px;
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--card), rgba(19, 21, 52, 0.88));
-  transition: box-shadow 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 .article_item:hover {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 30px var(--glow);
 }
 .article_cover {
@@ -1454,14 +1427,14 @@ button {
   gap: 16px;
   min-width: 0;
   padding: 24px 26px;
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: var(--radius);
   background: linear-gradient(160deg, rgba(30, 33, 74, 0.78), rgba(13, 16, 38, 0.82));
   box-shadow: var(--shadow);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   animation: about-card-in 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 .about-card:nth-child(2) { animation-delay: 0.06s; }
 .about-card:nth-child(3) { animation-delay: 0.12s; }
@@ -1471,6 +1444,7 @@ button {
 .about-card:nth-child(7) { animation-delay: 0.36s; }
 .about-card:hover {
   transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), 0 0 34px var(--glow);
 }
 @keyframes about-card-in {

@@ -6,7 +6,6 @@ import SiteFooter from '@/components/SiteFooter';
 import ThemeProvider from '@/components/ThemeProvider';
 import LanguageProvider from '@/components/LanguageProvider';
 import CursorGlow from '@/components/CursorGlow';
-import CardSpotlight from '@/components/CardSpotlight';
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <span className="site-bg-blur" />
             </div>
             <CursorGlow />
-            <CardSpotlight />
             <SiteHeader />
             <main>{children}</main>
             <SiteFooter />
