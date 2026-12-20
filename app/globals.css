@@ -210,12 +210,9 @@
   --glow-purple: rgba(180, 83, 9, 0.2);
 }
 
-/* 浅色下：背景海报遮罩变浅 + 导航 active 深字 */
-[data-theme^="light"] .site-bg {
-  background:
-    radial-gradient(900px 400px at 80% -5%, rgba(181, 140, 255, 0.1), transparent 60%),
-    radial-gradient(800px 400px at 10% 15%, rgba(143, 157, 255, 0.08), transparent 55%),
-    #f4efe6;
+/* 浅色下：浅色壁纸 + 遮罩去掉 + 导航 active 深字 */
+[data-theme^="light"] .site-bg::before {
+  background: #f4efe6 url("/images/light-wallpaper.webp") center / cover no-repeat;
 }
 [data-theme^="light"] .site-bg::after {
   background: none;
@@ -324,10 +321,17 @@ button {
   position: fixed;
   inset: 0;
   z-index: -10;
+}
+/* 壁纸层：透明/模糊滑块只作用于此 */
+.site-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: #0b0f1e url("/images/MAKEBUZ.webp") center / cover no-repeat;
   opacity: var(--bg-opacity);
   filter: blur(var(--bg-blur));
 }
+/* 遮罩层：固定，不随透明/模糊滑块变 */
 .site-bg::after {
   content: "";
   position: absolute;
@@ -338,7 +342,7 @@ button {
     radial-gradient(800px 400px at 10% 15%, rgba(143, 157, 255, 0.16), transparent 55%);
 }
 /* 首页（landing）背景固定：不受背景透明/模糊滑块影响 */
-[data-page="home"] .site-bg {
+[data-page="home"] .site-bg::before {
   opacity: 1;
   filter: none;
 }
