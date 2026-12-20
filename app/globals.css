@@ -575,8 +575,10 @@ button {
 /* 圆形色盘：连续色相盘（点 / 拖选主色） */
 .hue-wheel {
   position: relative;
-  width: 160px;
-  height: 160px;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  height: auto;
   margin: 2px auto;
   border-radius: 50%;
   cursor: crosshair;
