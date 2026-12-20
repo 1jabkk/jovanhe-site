@@ -122,17 +122,17 @@
 
 /* ============ 浅色模式：明暗变量（公共） ============ */
 [data-theme^="light"] {
-  --bg: #f4efe6;
+  --bg: #f6efe0;
   --text: #2b2a26;
   --text-hi: #1c1b18;
   --text-on-accent: #ffffff;
   --muted: #6b655a;
   --faint: #9a938a;
-  --glass: rgba(255, 251, 243, 0.6);
-  --glass-strong: rgba(255, 251, 243, 0.75);
-  --card: rgba(255, 252, 246, 0.88);
-  --line: rgba(60, 50, 30, 0.14);
-  --line-strong: rgba(60, 50, 30, 0.28);
+  --glass: rgba(255, 248, 235, 0.6);
+  --glass-strong: rgba(255, 248, 235, 0.75);
+  --card: rgba(255, 248, 236, 0.88);
+  --line: rgba(160, 110, 45, 0.14);
+  --line-strong: rgba(160, 110, 45, 0.28);
   --shadow: 0 18px 50px rgba(120, 105, 80, 0.16);
 }
 
@@ -212,7 +212,7 @@
 
 /* 浅色下：浅色壁纸 + 遮罩去掉 + 导航 active 深字 */
 [data-theme^="light"] .site-bg::before {
-  background: #f4efe6 url("/images/light-wallpaper.webp") center / cover no-repeat;
+  background: #f6efe0 url("/images/light-wallpaper.webp") center / cover no-repeat;
 }
 [data-theme^="light"] .site-bg::after {
   background: none;
@@ -228,78 +228,78 @@
 }
 /* 导航栏（胶囊 / 底部 dock / 抽屉）跟随浅色 */
 [data-theme^="light"] .nav-capsule {
-  border: 1px solid rgba(60, 50, 30, 0.12);
-  background: rgba(255, 251, 243, 0.72);
+  border: 1px solid rgba(160, 110, 45, 0.12);
+  background: rgba(255, 248, 235, 0.72);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 28px rgba(120, 105, 80, 0.18);
 }
 [data-theme^="light"] .mobile-dock {
-  border: 1px solid rgba(60, 50, 30, 0.12);
-  background: rgba(255, 251, 243, 0.82);
+  border: 1px solid rgba(160, 110, 45, 0.12);
+  background: rgba(255, 248, 235, 0.82);
   box-shadow: 0 10px 30px rgba(120, 105, 80, 0.22);
 }
 [data-theme^="light"] .nav-drawer {
-  background: rgba(255, 251, 243, 0.72);
-  border-left: 1px solid rgba(60, 50, 30, 0.14);
+  background: rgba(255, 248, 235, 0.72);
+  border-left: 1px solid rgba(160, 110, 45, 0.14);
   box-shadow: -24px 0 60px rgba(120, 105, 80, 0.25);
 }
 [data-theme^="light"] .nav-icon,
 [data-theme^="light"] .lang-toggle {
-  background: rgba(60, 50, 30, 0.06);
+  background: rgba(160, 110, 45, 0.06);
 }
 [data-theme^="light"] .nav-icon:hover:not(:disabled),
 [data-theme^="light"] .lang-toggle:hover:not(:disabled) {
-  background: rgba(60, 50, 30, 0.12);
+  background: rgba(160, 110, 45, 0.12);
 }
 /* 深色背景元素在浅色下的适配 */
 [data-theme^="light"] .about-card {
-  background: linear-gradient(160deg, rgba(255, 252, 246, 0.9), rgba(242, 235, 224, 0.82));
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.9), rgba(244, 232, 210, 0.82));
 }
 [data-theme^="light"] .article_item {
-  background: linear-gradient(180deg, var(--card), rgba(242, 235, 224, 0.9));
+  background: linear-gradient(180deg, var(--card), rgba(244, 232, 210, 0.9));
 }
 [data-theme^="light"] .article_cover,
 [data-theme^="light"] .latest_article_fallback {
   background:
-    radial-gradient(circle at 30% 30%, rgba(255, 252, 246, 0.55), transparent 60%),
-    linear-gradient(135deg, #f6f0e3, #ece3d1);
+    radial-gradient(circle at 30% 30%, rgba(255, 248, 236, 0.55), transparent 60%),
+    linear-gradient(135deg, #f7ecd7, #eedfc4);
 }
 [data-theme^="light"] .site-footer {
-  background: linear-gradient(180deg, rgba(255, 252, 246, 0.5), rgba(242, 235, 224, 0.88));
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0.5), rgba(244, 232, 210, 0.88));
 }
 [data-theme^="light"] .about-profile-avatar img {
-  border-color: rgba(242, 235, 224, 0.95);
+  border-color: rgba(244, 232, 210, 0.95);
 }
 [data-theme^="light"] .reply-form {
-  background: rgba(255, 252, 246, 0.4);
+  background: rgba(255, 248, 236, 0.4);
 }
 [data-theme^="light"] .reply-name-input,
 [data-theme^="light"] .reply-textarea {
-  background: rgba(60, 50, 30, 0.06);
+  background: rgba(160, 110, 45, 0.06);
 }
 [data-theme^="light"] .reply-cancel {
-  background: rgba(60, 50, 30, 0.06);
+  background: rgba(160, 110, 45, 0.06);
 }
 /* 浅色下：组件统一米白暖褐（标签/徽章/格子/按钮/引用等去掉蓝紫与冷白） */
 [data-theme^="light"] .tag,
 [data-theme^="light"] .hero-badge,
 [data-theme^="light"] .about-pill,
 [data-theme^="light"] .about-chip {
-  background: rgba(60, 50, 30, 0.07);
-  border-color: rgba(60, 50, 30, 0.2);
+  background: rgba(160, 110, 45, 0.07);
+  border-color: rgba(160, 110, 45, 0.2);
   color: var(--text);
 }
 [data-theme^="light"] .about-pill--dashed {
-  background: rgba(60, 50, 30, 0.05);
+  background: rgba(160, 110, 45, 0.05);
 }
 [data-theme^="light"] .about-stat,
 [data-theme^="light"] .about-facts > div,
 [data-theme^="light"] .about-link-row,
 [data-theme^="light"] .message-item,
 [data-theme^="light"] .about-placeholder {
-  background: rgba(60, 50, 30, 0.05);
+  background: rgba(160, 110, 45, 0.05);
 }
 [data-theme^="light"] .about-place {
-  background: rgba(60, 50, 30, 0.05);
+  background: rgba(160, 110, 45, 0.05);
 }
 [data-theme^="light"] .about-expand-btn,
 [data-theme^="light"] .about_contact_item,
@@ -308,7 +308,7 @@
 [data-theme^="light"] .nav-drawer-tool,
 [data-theme^="light"] .drawer-theme,
 [data-theme^="light"] .drawer-theme-mode {
-  background: rgba(60, 50, 30, 0.06);
+  background: rgba(160, 110, 45, 0.06);
 }
 [data-theme^="light"] .about-expand-btn:hover,
 [data-theme^="light"] .about_contact_item:hover,
@@ -316,13 +316,13 @@
 [data-theme^="light"] .btn-ghost:hover,
 [data-theme^="light"] .nav-drawer-close:hover,
 [data-theme^="light"] .drawer-theme-mode:hover {
-  background: rgba(60, 50, 30, 0.12);
+  background: rgba(160, 110, 45, 0.12);
 }
 [data-theme^="light"] .prose code {
-  background: rgba(60, 50, 30, 0.08);
+  background: rgba(160, 110, 45, 0.08);
 }
 [data-theme^="light"] .prose blockquote {
-  background: rgba(60, 50, 30, 0.04);
+  background: rgba(160, 110, 45, 0.04);
 }
 
 * {
