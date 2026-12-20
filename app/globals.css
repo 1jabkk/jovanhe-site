@@ -1765,3 +1765,151 @@ button {
     width: 100%;
   }
 }
+
+/* ============================================================
+   动态页：朋友圈时间线（头像 / 相对时间 / 九宫格 / 评论）
+   ============================================================ */
+.moments-shell {
+  max-width: 720px;
+}
+.moments-tip {
+  margin: -6px 0 20px;
+  padding: 10px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(143, 157, 255, 0.06);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.moments-empty {
+  padding: 34px 20px;
+  color: var(--faint);
+  text-align: center;
+}
+.moments-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.moment-item {
+  padding: 18px 20px;
+}
+.moment-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.moment-avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+}
+.moment-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.moment-name {
+  color: #eef0ff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.moment-time {
+  color: var(--faint);
+  font-size: 12px;
+}
+.moment-text {
+  margin: 12px 0 0;
+  color: #e6e9ff;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 评论 */
+.moment-comments {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.moment-cmt-toggle {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+}
+.moment-cmt-toggle:hover {
+  color: #c7d0ff;
+}
+.comment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.comment-empty {
+  color: var(--faint);
+  font-size: 13px;
+}
+.comment-item {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.comment-name {
+  flex: 0 0 auto;
+  color: #c7d0ff;
+  font-weight: 600;
+}
+.comment-content {
+  color: #e6e9ff;
+  overflow-wrap: anywhere;
+}
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.comment-name-input,
+.comment-textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6e9ff;
+  font-size: 13px;
+  outline: none;
+}
+.comment-name-input:focus,
+.comment-textarea:focus {
+  border-color: var(--accent);
+}
+.comment-textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+.comment-submit {
+  align-self: flex-end;
+}
+.comment-msg {
+  color: var(--faint);
+  font-size: 12px;
+}
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

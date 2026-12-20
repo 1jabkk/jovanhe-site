@@ -13,7 +13,6 @@ export interface Post {
 export interface Moment {
   id: string;
   content: string;
-  image: string | null;
   date: string | null;
 }
 

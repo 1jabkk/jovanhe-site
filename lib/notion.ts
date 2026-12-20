@@ -1,4 +1,5 @@
 import { Client, isFullPage } from '@notionhq/client';
+import type { Moment } from './types';
 
 // 站点统计（About 页用）：只统计「已发布」的文章
 export interface SiteStats {
@@ -109,5 +110,47 @@ export async function getSiteStats(): Promise<SiteStats | null> {
   } catch (error) {
     console.warn('[notion] 读取站点统计失败，About 页将显示占位数值：', error);
     return null;
+  }
+}
+
+// 动态（朋友圈）：读「动态」库，按日期倒序
+export async function getMoments(): Promise<Moment[]> {
+  const client = createNotionClient();
+  const databaseId = process.env.NOTION_DB_MOMENTS;
+  if (!client || !databaseId) return [];
+
+  try {
+    const pages: RawRecord[] = [];
+    let cursor: string | undefined;
+
+    do {
+      const response = await client.databases.query({
+        database_id: databaseId,
+        sorts: [{ property: '日期', direction: 'descending' }],
+        start_cursor: cursor,
+        page_size: 100,
+      });
+
+      for (const result of response.results) {
+        if (isFullPage(result)) pages.push(result as unknown as RawRecord);
+      }
+
+      cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
+    } while (cursor);
+
+    return pages.map((page) => {
+      const properties = (page.properties ?? {}) as RawRecord;
+
+      const titleProperty = properties['内容'] as RawRecord | undefined;
+      const content = richTextToPlain(titleProperty?.title);
+
+      const dateProperty = properties['日期'] as RawRecord | undefined;
+      const date: string | null = dateProperty?.date?.start ?? null;
+
+      return { id: page.id as string, content, date };
+    });
+  } catch (error) {
+    console.warn('[notion] 读取动态失败：', error);
+    return [];
   }
 }
