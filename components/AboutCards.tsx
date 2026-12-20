@@ -35,6 +35,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       {/* 个人档案（点卡片或按钮展开详情） */}
       <section
         className={`about-card about-card--profile${profileOpen ? ' is-open' : ''}`}
+        data-spotlight
         onClick={handleProfileClick}
       >
         <div className="about-card-head">
@@ -98,7 +99,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 运行统计 */}
-      <section className="about-card about-card--stats">
+      <section className="about-card about-card--stats" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('运行统计', 'Statistics')}</h2>
@@ -130,7 +131,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 本站信息 */}
-      <section className="about-card about-card--info">
+      <section className="about-card about-card--info" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('本站信息', 'About this site')}</h2>
@@ -169,7 +170,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 联系我 */}
-      <section className="about-card about-card--contact">
+      <section className="about-card about-card--contact" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('联系我', 'Contact')}</h2>
@@ -202,7 +203,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 坐标 */}
-      <section className="about-card about-card--place">
+      <section className="about-card about-card--place" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('坐标', 'Location')}</h2>
@@ -219,7 +220,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 关于本站 */}
-      <section className="about-card about-card--article about-card--site">
+      <section className="about-card about-card--article about-card--site" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('关于本站', 'About this site')}</h2>
@@ -251,7 +252,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
       </section>
 
       {/* 关于我 */}
-      <section className="about-card about-card--article about-card--me">
+      <section className="about-card about-card--article about-card--me" data-spotlight>
         <div className="about-card-head">
           <div>
             <h2 className="about-card-title">{t('关于我', 'About me')}</h2>

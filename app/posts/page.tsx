@@ -60,7 +60,7 @@ export default async function PostsPage() {
           ) : (
             <div className="article-list">
               {posts.map((p) => (
-                <a key={p.id} href={`/posts/${p.id}`} className="article_item">
+                <a key={p.id} href={`/posts/${p.id}`} className="article_item" data-spotlight>
                   <div className="article_cover">
                     {p.cover ? <img src={p.cover} alt="" /> : <span className="article_cover-emoji">📝</span>}
                   </div>
