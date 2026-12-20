@@ -833,15 +833,13 @@ button {
 }
 /* 左栏最小高度：保证左栏比右栏高，侧栏才有「吸顶」空间（文章少时底部留白，文章多时自然更高、留白消失） */
 .content_left {
-  min-height: calc(100vh - 96px + 240px);
+  min-height: calc(100vh - 96px + 700px);
 }
-/* 整列右侧栏吸顶 + 限高一屏内部滚动：关于我卡始终贴在视口顶部，其余组件在右栏内滚动 */
+/* 整列右侧栏吸顶（不内部滚动，右栏完整显示） */
 .content_right {
   position: sticky;
   top: 80px;
   align-self: start;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
 }
 
 .section-bar {
