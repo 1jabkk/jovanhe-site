@@ -1309,3 +1309,113 @@ button {
     font-size: 12px;
   }
 }
+
+/* ============================================================
+   首页（landing）：整屏封面 + 下滑才露出的透明页脚
+   ============================================================ */
+.landing-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 90px 20px 120px;
+  text-align: center;
+}
+.landing-eyebrow {
+  margin-bottom: 18px;
+  color: #d6d3ff;
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+.landing-eyebrow::before,
+.landing-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  margin: 0 12px;
+  vertical-align: middle;
+  background: rgba(214, 211, 255, 0.5);
+}
+.landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease,
+    border-color 0.22s ease;
+}
+.landing-cta-primary {
+  background: var(--grad);
+  box-shadow: 0 10px 28px rgba(104, 116, 255, 0.4);
+}
+.landing-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(104, 116, 255, 0.55);
+}
+.landing-cta-ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.landing-cta-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.13);
+}
+.landing-reveal {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.landing-footer {
+  margin-top: 0;
+  padding: 30px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 8, 20, 0.22);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+@media (max-width: 640px) {
+  .landing-hero {
+    padding: 70px 18px 120px;
+  }
+  .landing-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  .landing-eyebrow::before,
+  .landing-eyebrow::after {
+    width: 18px;
+    margin: 0 8px;
+  }
+  .landing-cta-row {
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .landing-cta {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+}
