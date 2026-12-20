@@ -489,7 +489,7 @@ button {
   display: flex;
   flex-direction: column;
   padding: 20px;
-  background: rgba(13, 17, 40, 0.96);
+  background: rgba(13, 17, 40, 0.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
   border-left: 1px solid var(--line);

@@ -277,9 +277,6 @@ export default function SiteHeader() {
                     </label>
                   </div>
                 </div>
-                <button type="button" className="nav-drawer-tool" onClick={toggleLang}>
-                  {lang === 'zh' ? '切换到 English' : '切换到中文'}
-                </button>
               </div>
             </aside>
           </div>
