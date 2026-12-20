@@ -242,10 +242,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
             <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
           </svg>
           <p>
-            {t(
-              '这篇小文章我会亲自来写，先在这里留个位置。',
-              "I'll write this little article myself — saving a spot for now.",
-            )}
+            {t('等待更新中', 'Coming soon')}
           </p>
         </div>
       </section>
@@ -274,10 +271,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
             <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
           </svg>
           <p>
-            {t(
-              '这一篇也会由我来写，先在这里留个位置。',
-              "I'll write this one too — saving a spot for now.",
-            )}
+            {t('等待更新中', 'Coming soon')}
           </p>
         </div>
       </section>

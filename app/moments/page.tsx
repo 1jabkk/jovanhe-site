@@ -19,10 +19,6 @@ export default async function MomentsPage() {
         </h2>
       </div>
 
-      <div className="moments-tip">
-        <I18n zh="在 Notion 里写一条动态，网站会自动更新。" en="Write a moment in Notion and it updates here automatically." />
-      </div>
-
       <div className="panel moments-panel">
         {moments.length === 0 ? (
           <div className="moments-empty">

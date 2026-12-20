@@ -32,7 +32,7 @@ export default function FriendsPage() {
             <I18n zh="还没有友链" en="No friends yet" />
           </p>
           <p className="muted">
-            <I18n zh="等交换到第一个朋友，就会出现在这里。下面可以申请。" en="Once I exchange the first link, it will show up here. You can apply below." />
+            <I18n zh="这里还没有友链，欢迎你来做第一个朋友，可以在下面申请。" en="No links here yet — be the first friend and apply below." />
           </p>
         </div>
       ) : (
