@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { useTheme, ACCENTS } from '@/components/ThemeProvider';
 
 const navItems = [
   { href: '/', label: '首页' },
@@ -84,6 +85,12 @@ const ThemeIcon = (
   </svg>
 );
 
+const MoonIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </svg>
+);
+
 const MenuIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M4 7h16M4 12h16M4 17h16" />
@@ -99,6 +106,8 @@ const CloseIcon = (
 export default function SiteHeader() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { theme, toggleMode, setAccent } = useTheme();
+  const isLight = theme.startsWith('light');
 
   // 首页（landing）是整屏封面，不显示导航
   if (pathname === '/') return null;
@@ -136,11 +145,11 @@ export default function SiteHeader() {
             <button
               type="button"
               className="nav-icon"
-              disabled
-              title="主题切换（开发中）"
-              aria-label="主题切换（开发中）"
+              onClick={toggleMode}
+              title={isLight ? '切换到深色' : '切换到浅色'}
+              aria-label={isLight ? '切换到深色' : '切换到浅色'}
             >
-              {ThemeIcon}
+              {isLight ? MoonIcon : ThemeIcon}
             </button>
             <button
               type="button"
@@ -197,9 +206,26 @@ export default function SiteHeader() {
               </nav>
               <div className="nav-drawer-divider" />
               <div className="nav-drawer-tools">
-                <button type="button" className="nav-drawer-tool" disabled>
-                  主题切换（开发中）
-                </button>
+                <div className="drawer-theme">
+                  <div className="drawer-theme-row">
+                    <span className="drawer-theme-label">主题</span>
+                    <button type="button" className="drawer-theme-mode" onClick={toggleMode}>
+                      {isLight ? '浅色' : '深色'}
+                    </button>
+                  </div>
+                  <div className="drawer-accent-row">
+                    {ACCENTS.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        className={`accent-dot accent-${a}${theme.endsWith(a) ? ' active' : ''}`}
+                        onClick={() => setAccent(a)}
+                        aria-label={`配色 ${a}`}
+                        title={a}
+                      />
+                    ))}
+                  </div>
+                </div>
                 <button type="button" className="nav-drawer-tool" disabled>
                   中英切换（开发中）
                 </button>
