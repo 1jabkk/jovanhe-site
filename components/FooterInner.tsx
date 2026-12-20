@@ -1,6 +1,12 @@
+import RunningDays from '@/components/RunningDays';
+
 export default function FooterInner() {
   return (
     <div className="footer-inner">
+      <p className="footer-status">
+        <span className="footer-status-dot" aria-hidden="true" />
+        网站状态：运行中 · 已经运行了 <RunningDays /> 天
+      </p>
       <div>最后，欢迎你来访问我的网站，我会持续在网站上分享我的生活和学习经验。</div>
       <div>
         联系我：

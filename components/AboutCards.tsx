@@ -2,8 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from 'react';
 import type { SiteStats } from '@/lib/notion';
-
-const SITE_START = '2026-11-01';
+import { getRunningDays } from '@/lib/site';
 
 interface AboutCardsProps {
   stats: SiteStats | null;
@@ -18,9 +17,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
   const [runningDays, setRunningDays] = useState<number | null>(null);
 
   useEffect(() => {
-    const start = new Date(`${SITE_START}T00:00:00+08:00`).getTime();
-    const elapsed = Math.floor((Date.now() - start) / 86_400_000) + 1;
-    setRunningDays(Math.max(1, elapsed));
+    setRunningDays(getRunningDays());
   }, []);
 
   const handleProfileClick = (event: MouseEvent<HTMLElement>) => {
