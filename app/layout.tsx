@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: 'Jovan He 的个人网站：记录文章、生活片段，以及正在学习和创造的东西。',
 };
 
-// 在 React hydration 前应用主题，避免浅色/配色用户刷新时闪一下深色
-const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t&&/^(dark|light)-(violet|teal|pink|orange|purple|sky|red|yellow)$/.test(t)){document.documentElement.setAttribute('data-theme',t);}var o=localStorage.getItem('bg-opacity');if(o!==null){document.documentElement.style.setProperty('--bg-opacity',o);}var b=localStorage.getItem('bg-blur');if(b!==null){document.documentElement.style.setProperty('--bg-blur',b+'px');}if(location.pathname==='/'){document.documentElement.setAttribute('data-page','home');}}catch(e){}})();`;
+// 在 React hydration 前应用主题（明暗 + 色相 + 背景透明/模糊），避免刷新时闪一下默认色
+const themeInitScript = `(function(){try{var d=document.documentElement,e=localStorage;var mode=e.getItem('theme')==='light'?'light':'dark';d.setAttribute('data-theme',mode);var h=parseInt(e.getItem('hue')||'232',10);if(isNaN(h))h=232;h=((h%360)+360)%360;var h2=(h+40)%360;var s1,s2,l1,l2,a1,a2,pink;if(mode==='light'){s1='100%';s2='85%';l1='62%';l2='50%';a1='58%';a2='46%';pink='hsl('+((h+30)%360)+' 90% 58%)';}else{s1='100%';s2='100%';l1='78%';l2='84%';a1='72%';a2='73%';pink='hsl('+((h+30)%360)+' 95% 80%)';}var st=d.style;st.setProperty('--accent','hsl('+h+' '+s1+' '+l1+')');st.setProperty('--accent-2','hsl('+h2+' '+s2+' '+l2+')');st.setProperty('--grad','linear-gradient(135deg, hsl('+h+' '+s1+' '+a1+'), hsl('+h2+' '+s2+' '+a2+'))');st.setProperty('--grad-soft','linear-gradient(135deg, hsl('+h+' '+s1+' '+a1+' / 0.9), hsl('+h2+' '+s2+' '+a2+' / 0.9))');st.setProperty('--pink',pink);var o=e.getItem('bg-opacity');if(o!==null){st.setProperty('--bg-opacity',o);}var b=e.getItem('bg-blur');if(b!==null){st.setProperty('--bg-blur',b+'px');}if(location.pathname==='/'){d.setAttribute('data-page','home');}}catch(x){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

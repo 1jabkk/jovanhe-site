@@ -3,43 +3,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
-export type Accent =
-  | 'violet'
-  | 'teal'
-  | 'pink'
-  | 'orange'
-  | 'purple'
-  | 'sky'
-  | 'red'
-  | 'yellow';
-
-export type Theme = `dark-${Accent}` | `light-${Accent}`;
-
-export interface AccentDot {
-  id: Accent;
-  color: string;
-  name: { zh: string; en: string };
-}
-
-// 一圈预设色点（点选换主色），顺序即圆形色板的排列顺序
-export const ACCENT_DOTS: AccentDot[] = [
-  { id: 'violet', color: '#8f9dff', name: { zh: '蓝紫', en: 'Violet' } },
-  { id: 'teal', color: '#5eead4', name: { zh: '青绿', en: 'Teal' } },
-  { id: 'pink', color: '#ff8fc8', name: { zh: '粉', en: 'Pink' } },
-  { id: 'orange', color: '#ffb86b', name: { zh: '橙', en: 'Orange' } },
-  { id: 'purple', color: '#c084fc', name: { zh: '紫', en: 'Purple' } },
-  { id: 'sky', color: '#38bdf8', name: { zh: '天蓝', en: 'Sky' } },
-  { id: 'red', color: '#f87171', name: { zh: '红', en: 'Red' } },
-  { id: 'yellow', color: '#fbbf24', name: { zh: '黄', en: 'Yellow' } },
-];
-
-export const ACCENTS = ACCENT_DOTS.map((d) => d.id);
+export type Mode = 'dark' | 'light';
 
 interface ThemeContextValue {
-  theme: Theme;
-  setTheme: (t: Theme) => void;
+  mode: Mode;
+  hue: number;
   toggleMode: () => void;
-  setAccent: (a: Accent) => void;
+  setHue: (h: number) => void;
   bgOpacity: number;
   bgBlur: number;
   setBgOpacity: (v: number) => void;
@@ -48,16 +18,47 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const DEFAULT_THEME: Theme = 'dark-violet';
+const DEFAULT_MODE: Mode = 'dark';
+const DEFAULT_HUE = 232; // 蓝紫（与旧默认 dark-violet 一致）
 
-function isTheme(v: string | null | undefined): v is Theme {
-  return !!v && /^(dark|light)-(violet|teal|pink|orange|purple|sky|red|yellow)$/.test(v);
+function clamp(v: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, v));
 }
 
 function clampNum(v: string | null, min: number, max: number, fallback: number) {
   const n = v === null ? NaN : Number(v);
   if (Number.isNaN(n)) return fallback;
-  return Math.min(max, Math.max(min, n));
+  return clamp(n, min, max);
+}
+
+// 色相 + 明暗 → 主题主色（--glow/--glow-purple 等在 CSS 里用 color-mix 引用 --accent/--accent-2，自动跟随）
+// 饱和度/明度用预设（只让用户挑「色相」），避免选到太灰/太暗的颜色。
+export function themeVars(hue: number, mode: Mode): Record<string, string> {
+  const h = ((hue % 360) + 360) % 360;
+  const h2 = (h + 40) % 360;
+  if (mode === 'light') {
+    return {
+      '--accent': `hsl(${h} 100% 62%)`,
+      '--accent-2': `hsl(${h2} 85% 50%)`,
+      '--grad': `linear-gradient(135deg, hsl(${h} 100% 58%), hsl(${h2} 85% 46%))`,
+      '--grad-soft': `linear-gradient(135deg, hsl(${h} 100% 58% / 0.9), hsl(${h2} 85% 46% / 0.9))`,
+      '--pink': `hsl(${(h + 30) % 360} 90% 58%)`,
+    };
+  }
+  return {
+    '--accent': `hsl(${h} 100% 78%)`,
+    '--accent-2': `hsl(${h2} 100% 84%)`,
+    '--grad': `linear-gradient(135deg, hsl(${h} 100% 72%), hsl(${h2} 100% 73%))`,
+    '--grad-soft': `linear-gradient(135deg, hsl(${h} 100% 72% / 0.9), hsl(${h2} 100% 73% / 0.9))`,
+    '--pink': `hsl(${(h + 30) % 360} 95% 80%)`,
+  };
+}
+
+function applyTheme(mode: Mode, hue: number) {
+  const vars = themeVars(hue, mode);
+  for (const [k, v] of Object.entries(vars)) {
+    document.documentElement.style.setProperty(k, v);
+  }
 }
 
 export function useTheme() {
@@ -68,21 +69,27 @@ export function useTheme() {
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+  const [mode, setModeState] = useState<Mode>(DEFAULT_MODE);
+  const [hue, setHueState] = useState(DEFAULT_HUE);
   const [bgOpacity, setBgOpacityState] = useState(1);
   const [bgBlur, setBgBlurState] = useState(0);
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme');
-    if (isTheme(saved)) setThemeState(saved);
+    setModeState(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
+    setHueState(Math.round(clampNum(localStorage.getItem('hue'), 0, 360, DEFAULT_HUE)));
     setBgOpacityState(clampNum(localStorage.getItem('bg-opacity'), 0, 1, 1));
     setBgBlurState(clampNum(localStorage.getItem('bg-blur'), 0, 30, 0));
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', mode);
+    localStorage.setItem('theme', mode);
+  }, [mode]);
+
+  useEffect(() => {
+    applyTheme(mode, hue);
+    localStorage.setItem('hue', String(hue));
+  }, [mode, hue]);
 
   useEffect(() => {
     document.documentElement.style.setProperty('--bg-opacity', String(bgOpacity));
@@ -96,27 +103,14 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-page', pathname === '/' ? 'home' : 'content');
   }, [pathname]);
 
-  const setTheme = (t: Theme) => setThemeState(t);
-
-  const toggleMode = () =>
-    setThemeState((prev) => {
-      const accent = prev.split('-')[1] as Accent;
-      const mode = prev.startsWith('light') ? 'dark' : 'light';
-      return `${mode}-${accent}` as Theme;
-    });
-
-  const setAccent = (a: Accent) =>
-    setThemeState((prev) => {
-      const mode = prev.startsWith('light') ? 'light' : 'dark';
-      return `${mode}-${a}` as Theme;
-    });
-
-  const setBgOpacity = (v: number) => setBgOpacityState(Math.min(1, Math.max(0, v)));
-  const setBgBlur = (v: number) => setBgBlurState(Math.min(30, Math.max(0, v)));
+  const toggleMode = () => setModeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const setHue = (h: number) => setHueState(Math.round(clamp(h, 0, 359)));
+  const setBgOpacity = (v: number) => setBgOpacityState(clamp(v, 0, 1));
+  const setBgBlur = (v: number) => setBgBlurState(clamp(v, 0, 30));
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, toggleMode, setAccent, bgOpacity, bgBlur, setBgOpacity, setBgBlur }}
+      value={{ mode, hue, toggleMode, setHue, bgOpacity, bgBlur, setBgOpacity, setBgBlur }}
     >
       {children}
     </ThemeContext.Provider>

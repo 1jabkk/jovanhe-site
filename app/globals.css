@@ -37,8 +37,8 @@
   --line: rgba(255, 255, 255, 0.14);
   --line-strong: rgba(255, 255, 255, 0.26);
 
-  --glow: rgba(143, 157, 255, 0.28);
-  --glow-purple: rgba(181, 140, 255, 0.3);
+  --glow: color-mix(in srgb, var(--accent) 28%, transparent);
+  --glow-purple: color-mix(in srgb, var(--accent-2) 30%, transparent);
 
   --radius: 26px;
   --radius-sm: 16px;
@@ -53,71 +53,6 @@
   --font-display: "KaiTi", "STKaiti", "楷体", "Kaiti SC", serif;
   --font-ui: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
     system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-/* ============ 主题换色：深色配色（青绿 / 粉 / 橙） ============ */
-[data-theme="dark-teal"] {
-  --accent: #5eead4;
-  --accent-2: #38bdf8;
-  --grad: linear-gradient(135deg, #2dd4bf, #38bdf8);
-  --grad-soft: linear-gradient(135deg, rgba(45, 212, 191, 0.9), rgba(56, 189, 248, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(94, 234, 212, 0.28);
-  --glow-purple: rgba(56, 189, 248, 0.3);
-}
-[data-theme="dark-pink"] {
-  --accent: #ff8fc8;
-  --accent-2: #ff6b9d;
-  --grad: linear-gradient(135deg, #ff6b9d, #ff8fc8);
-  --grad-soft: linear-gradient(135deg, rgba(255, 107, 157, 0.9), rgba(255, 143, 200, 0.9));
-  --pink: #ffb3d9;
-  --glow: rgba(255, 143, 200, 0.3);
-  --glow-purple: rgba(255, 107, 157, 0.3);
-}
-[data-theme="dark-orange"] {
-  --accent: #ffb86b;
-  --accent-2: #ff9d5c;
-  --grad: linear-gradient(135deg, #ffb86b, #ff9d5c);
-  --grad-soft: linear-gradient(135deg, rgba(255, 184, 107, 0.9), rgba(255, 157, 92, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(255, 184, 107, 0.3);
-  --glow-purple: rgba(255, 157, 92, 0.3);
-}
-[data-theme="dark-purple"] {
-  --accent: #c084fc;
-  --accent-2: #a855f7;
-  --grad: linear-gradient(135deg, #a855f7, #c084fc);
-  --grad-soft: linear-gradient(135deg, rgba(168, 85, 247, 0.9), rgba(192, 132, 252, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(192, 132, 252, 0.3);
-  --glow-purple: rgba(168, 85, 247, 0.3);
-}
-[data-theme="dark-sky"] {
-  --accent: #38bdf8;
-  --accent-2: #0ea5e9;
-  --grad: linear-gradient(135deg, #0ea5e9, #38bdf8);
-  --grad-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(56, 189, 248, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(56, 189, 248, 0.3);
-  --glow-purple: rgba(14, 165, 233, 0.3);
-}
-[data-theme="dark-red"] {
-  --accent: #f87171;
-  --accent-2: #fb7185;
-  --grad: linear-gradient(135deg, #ef4444, #f87171);
-  --grad-soft: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(248, 113, 113, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(248, 113, 113, 0.3);
-  --glow-purple: rgba(251, 113, 133, 0.3);
-}
-[data-theme="dark-yellow"] {
-  --accent: #fbbf24;
-  --accent-2: #f59e0b;
-  --grad: linear-gradient(135deg, #f59e0b, #fbbf24);
-  --grad-soft: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(251, 191, 36, 0.9));
-  --pink: #ff9ecb;
-  --glow: rgba(251, 191, 36, 0.3);
-  --glow-purple: rgba(245, 158, 11, 0.3);
 }
 
 /* ============ 浅色模式：明暗变量（公共） ============ */
@@ -136,80 +71,6 @@
   --shadow: 0 18px 50px rgba(120, 105, 80, 0.16);
 }
 
-/* 浅色配色主色（加深，保证浅底可读） */
-[data-theme="light-violet"] {
-  --accent: #5a6cff;
-  --accent-2: #7a4fd0;
-  --grad: linear-gradient(135deg, #5a6cff, #7a4fd0);
-  --grad-soft: linear-gradient(135deg, rgba(90, 108, 255, 0.9), rgba(122, 79, 208, 0.9));
-  --pink: #db5c9a;
-  --glow: rgba(90, 108, 255, 0.2);
-  --glow-purple: rgba(122, 79, 208, 0.2);
-}
-[data-theme="light-teal"] {
-  --accent: #0d9488;
-  --accent-2: #0284c7;
-  --grad: linear-gradient(135deg, #0d9488, #0284c7);
-  --grad-soft: linear-gradient(135deg, rgba(13, 148, 136, 0.9), rgba(2, 132, 199, 0.9));
-  --pink: #db5c9a;
-  --glow: rgba(13, 148, 136, 0.2);
-  --glow-purple: rgba(2, 132, 199, 0.2);
-}
-[data-theme="light-pink"] {
-  --accent: #db2777;
-  --accent-2: #e11d48;
-  --grad: linear-gradient(135deg, #db2777, #e11d48);
-  --grad-soft: linear-gradient(135deg, rgba(219, 39, 119, 0.9), rgba(225, 29, 72, 0.9));
-  --pink: #db2777;
-  --glow: rgba(219, 39, 119, 0.2);
-  --glow-purple: rgba(225, 29, 72, 0.2);
-}
-[data-theme="light-orange"] {
-  --accent: #ea580c;
-  --accent-2: #f97316;
-  --grad: linear-gradient(135deg, #ea580c, #f97316);
-  --grad-soft: linear-gradient(135deg, rgba(234, 88, 12, 0.9), rgba(249, 115, 22, 0.9));
-  --pink: #db2777;
-  --glow: rgba(234, 88, 12, 0.2);
-  --glow-purple: rgba(249, 115, 22, 0.2);
-}
-[data-theme="light-purple"] {
-  --accent: #7c3aed;
-  --accent-2: #9333ea;
-  --grad: linear-gradient(135deg, #7c3aed, #9333ea);
-  --grad-soft: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(147, 51, 234, 0.9));
-  --pink: #db2777;
-  --glow: rgba(124, 58, 237, 0.2);
-  --glow-purple: rgba(147, 51, 234, 0.2);
-}
-[data-theme="light-sky"] {
-  --accent: #0284c7;
-  --accent-2: #075985;
-  --grad: linear-gradient(135deg, #0284c7, #075985);
-  --grad-soft: linear-gradient(135deg, rgba(2, 132, 199, 0.9), rgba(7, 89, 133, 0.9));
-  --pink: #db2777;
-  --glow: rgba(2, 132, 199, 0.2);
-  --glow-purple: rgba(7, 89, 133, 0.2);
-}
-[data-theme="light-red"] {
-  --accent: #dc2626;
-  --accent-2: #e11d48;
-  --grad: linear-gradient(135deg, #dc2626, #e11d48);
-  --grad-soft: linear-gradient(135deg, rgba(220, 38, 38, 0.9), rgba(225, 29, 72, 0.9));
-  --pink: #db2777;
-  --glow: rgba(220, 38, 38, 0.2);
-  --glow-purple: rgba(225, 29, 72, 0.2);
-}
-[data-theme="light-yellow"] {
-  --accent: #d97706;
-  --accent-2: #b45309;
-  --grad: linear-gradient(135deg, #d97706, #b45309);
-  --grad-soft: linear-gradient(135deg, rgba(217, 119, 6, 0.9), rgba(180, 83, 9, 0.9));
-  --pink: #db2777;
-  --glow: rgba(217, 119, 6, 0.2);
-  --glow-purple: rgba(180, 83, 9, 0.2);
-}
-
 /* 浅色下：浅色壁纸 + 遮罩去掉 + 导航 active 深字 */
 [data-theme^="light"] .site-bg::before {
   background: #f6efe0 url("/images/light-wallpaper.webp") center / cover no-repeat;
@@ -217,17 +78,17 @@
 [data-theme^="light"] .site-bg::after {
   background:
     linear-gradient(180deg, rgba(5, 8, 20, 0.12) 0%, rgba(5, 8, 20, 0.18) 55%, rgba(5, 8, 20, 0.24) 100%),
-    radial-gradient(900px 400px at 80% -5%, rgba(181, 140, 255, 0.1), transparent 60%),
-    radial-gradient(800px 400px at 10% 15%, rgba(143, 157, 255, 0.08), transparent 55%);
+    radial-gradient(900px 400px at 80% -5%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
+    radial-gradient(800px 400px at 10% 15%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 55%);
 }
 [data-theme^="light"] .nav-link.active {
   color: var(--accent);
-  background: rgba(90, 108, 255, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(90, 108, 255, 0.3);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 [data-theme^="light"] .nav-drawer-link.active {
   color: var(--accent);
-  background: rgba(90, 108, 255, 0.1);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 /* 导航栏（胶囊 / 底部 dock / 抽屉）跟随浅色 */
 [data-theme^="light"] .nav-capsule {
@@ -413,7 +274,7 @@ button {
 }
 
 ::selection {
-  background: rgba(143, 157, 255, 0.4);
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--text-hi);
 }
 
@@ -437,8 +298,8 @@ button {
   inset: 0;
   background:
     linear-gradient(180deg, rgba(5, 8, 20, 0.35) 0%, rgba(5, 8, 20, 0.5) 55%, rgba(5, 8, 20, 0.7) 100%),
-    radial-gradient(900px 400px at 80% -5%, rgba(181, 140, 255, 0.18), transparent 60%),
-    radial-gradient(800px 400px at 10% 15%, rgba(143, 157, 255, 0.16), transparent 55%);
+    radial-gradient(900px 400px at 80% -5%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
+    radial-gradient(800px 400px at 10% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%);
   opacity: var(--bg-opacity);
   backdrop-filter: blur(var(--bg-blur));
   -webkit-backdrop-filter: blur(var(--bg-blur));
@@ -511,8 +372,8 @@ button {
 }
 .nav-link.active {
   color: var(--text-hi);
-  background: rgba(143, 157, 255, 0.22);
-  box-shadow: inset 0 0 0 1px rgba(181, 140, 255, 0.35);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-2) 35%, transparent);
 }
 
 /* 右侧图标区：搜索 / 主题（阶段 3-4 启用）+ 中英切换 */
@@ -654,7 +515,7 @@ button {
   background: rgba(255, 255, 255, 0.08);
 }
 .nav-drawer-link.active {
-  background: rgba(143, 157, 255, 0.18);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--text-hi);
   font-weight: 600;
 }
@@ -711,32 +572,30 @@ button {
   border-color: var(--line-strong);
   background: rgba(255, 255, 255, 0.12);
 }
-/* 圆形色板：一圈预设色点（点选换主色） */
-.color-wheel {
+/* 圆形色盘：连续色相盘（点 / 拖选主色） */
+.hue-wheel {
   position: relative;
-  width: 128px;
-  height: 128px;
+  width: 160px;
+  height: 160px;
   margin: 2px auto;
-}
-.wheel-dot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
   border-radius: 50%;
-  border: 2px solid transparent;
-  padding: 0;
-  cursor: pointer;
-  box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  border: 2px solid var(--line);
+  background:
+    radial-gradient(closest-side, #fff 0%, transparent 68%),
+    conic-gradient(from 0deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 }
-.wheel-dot:hover {
-  box-shadow: 0 0 0 2px var(--line-strong), 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-.wheel-dot.active {
-  border-color: var(--text-hi);
-  box-shadow: 0 0 0 2px var(--accent), 0 0 12px var(--glow);
+.hue-wheel-knob {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
 }
 
 /* 背景模糊 / 透明 滑块 */
@@ -827,9 +686,9 @@ button {
   align-items: center;
   padding: 2px 10px;
   margin: 0 6px 6px 0;
-  border: 1px solid rgba(143, 157, 255, 0.4);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: 999px;
-  background: rgba(143, 157, 255, 0.14);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--text);
   font-size: 12px;
   line-height: 1.6;
@@ -874,9 +733,9 @@ button {
 .hero-badge {
   margin-bottom: 26px;
   padding: 7px 18px;
-  border: 1px solid rgba(181, 140, 255, 0.4);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
   border-radius: 999px;
-  background: rgba(181, 140, 255, 0.12);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
   color: var(--muted);
   font-size: 14px;
   letter-spacing: 0.08em;
@@ -1002,7 +861,7 @@ button {
   font-size: 4rem;
   overflow: hidden;
   background:
-    radial-gradient(circle at 30% 30%, rgba(181, 140, 255, 0.35), transparent 60%),
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 60%),
     linear-gradient(135deg, #232047, #1a1a30);
   clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
   transition: transform 0.5s;
@@ -1095,7 +954,7 @@ button {
   justify-content: center;
   font-size: 4rem;
   background:
-    radial-gradient(circle at 30% 30%, rgba(181, 140, 255, 0.4), transparent 60%),
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-2) 40%, transparent), transparent 60%),
     linear-gradient(135deg, #232047, #1a1a30);
 }
 
@@ -1249,7 +1108,7 @@ button {
   padding-left: 1.4em;
 }
 .prose code {
-  background: rgba(143, 157, 255, 0.16);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
   padding: 2px 7px;
   border-radius: 6px;
   font-size: 0.88em;
@@ -1272,7 +1131,7 @@ button {
   padding: 6px 16px;
   margin: 1em 0;
   color: var(--muted);
-  background: rgba(143, 157, 255, 0.06);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 .prose img {
@@ -1316,7 +1175,7 @@ button {
 .msg-form input:focus,
 .msg-form textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(143, 157, 255, 0.2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 .msg-form textarea {
   min-height: 110px;
@@ -1565,9 +1424,9 @@ button {
 .about-pill {
   flex: 0 0 auto;
   padding: 3px 12px;
-  border: 1px solid rgba(143, 157, 255, 0.45);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 999px;
-  background: rgba(143, 157, 255, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--text);
   font-size: 12px;
   letter-spacing: 0.04em;
@@ -1575,7 +1434,7 @@ button {
 }
 .about-pill--dashed {
   border-style: dashed;
-  background: rgba(181, 140, 255, 0.08);
+  background: color-mix(in srgb, var(--accent-2) 8%, transparent);
   color: var(--muted);
 }
 
@@ -1629,9 +1488,9 @@ button {
 }
 .about-chip {
   padding: 3px 12px;
-  border: 1px solid rgba(181, 140, 255, 0.4);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
   border-radius: 999px;
-  background: rgba(181, 140, 255, 0.12);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
@@ -1722,7 +1581,7 @@ button {
   padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: rgba(143, 157, 255, 0.07);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 .about-stat strong {
   color: var(--text-hi);
@@ -1825,8 +1684,8 @@ button {
   border: 1px solid var(--line);
   border-radius: 16px;
   background:
-    radial-gradient(160px 100px at 85% 10%, rgba(181, 140, 255, 0.32), transparent 70%),
-    rgba(143, 157, 255, 0.08);
+    radial-gradient(160px 100px at 85% 10%, color-mix(in srgb, var(--accent-2) 32%, transparent), transparent 70%),
+    color-mix(in srgb, var(--accent) 8%, transparent);
 }
 .about-place-pin {
   position: relative;
@@ -1990,7 +1849,7 @@ button {
   }
   .dock-item.active {
     color: var(--text-hi);
-    background: rgba(143, 157, 255, 0.24);
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
   }
   .content,
   .page-shell {
@@ -2191,7 +2050,7 @@ button {
 }
 .friend-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(143, 157, 255, 0.5);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), 0 0 26px var(--glow);
 }
 .friend-avatar {
@@ -2341,7 +2200,7 @@ button {
   padding: 10px 16px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(143, 157, 255, 0.08);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--muted);
   font-size: 13px;
   text-align: center;
@@ -2444,7 +2303,7 @@ button {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(143, 157, 255, 0.22);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: var(--text);
   font-size: 12px;
   font-weight: 600;

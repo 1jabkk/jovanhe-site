@@ -121,9 +121,9 @@ const CloseIcon = (
 export default function SiteHeader() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { theme, toggleMode } = useTheme();
+  const { mode, toggleMode } = useTheme();
   const { lang, toggleLang } = useLang();
-  const isLight = theme.startsWith('light');
+  const isLight = mode === 'light';
 
   // 首页（landing）是整屏封面，不显示导航
   if (pathname === '/') return null;
