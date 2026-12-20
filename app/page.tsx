@@ -20,8 +20,8 @@ export default function LandingPage() {
           </p>
 
           <div className="landing-cta-row">
-            <a className="landing-cta landing-cta-primary" href="/posts">
-              <I18n zh="查看博客" en="View posts" /> <span aria-hidden="true">→</span>
+            <a className="landing-cta landing-cta-ghost" href="/posts">
+              <I18n zh="进入我的空间" en="Enter my space" /> <span aria-hidden="true">→</span>
             </a>
             <a className="landing-cta landing-cta-ghost" href="/about">
               <I18n zh="关于我" en="About me" />
