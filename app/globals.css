@@ -1113,6 +1113,28 @@ button {
 }
 
 /* ============ 文章详情 prose ============ */
+.post-cover {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.post-meta-tags {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .prose {
   max-width: 760px;
   margin: 0 auto;

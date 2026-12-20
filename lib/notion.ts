@@ -240,3 +240,153 @@ export async function getPosts(): Promise<Post[]> {
     return [];
   }
 }
+
+// ===== 文章详情：blocks → HTML =====
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// 富文本 → 行内 HTML（bold/italic/code/删除线/链接）
+function richTextToHtml(rich: unknown): string {
+  if (!Array.isArray(rich)) return '';
+  return rich
+    .map((item) => {
+      const it = item as RawRecord;
+      let text = escapeHtml(it.plain_text ?? '');
+      const annotations = it.annotations as RawRecord | undefined;
+      if (annotations?.bold) text = `<strong>${text}</strong>`;
+      if (annotations?.italic) text = `<em>${text}</em>`;
+      if (annotations?.code) text = `<code>${text}</code>`;
+      if (annotations?.strikethrough) text = `<s>${text}</s>`;
+      if (it.href) text = `<a href="${escapeHtml(it.href)}" target="_blank" rel="noopener">${text}</a>`;
+      return text;
+    })
+    .join('');
+}
+
+// 单个 block → HTML（含递归子块）
+async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
+  const type = block.type as string;
+  const data = (block[type] ?? {}) as RawRecord;
+  const text = richTextToHtml(data.rich_text);
+
+  let children = '';
+  if (block.has_children && typeof block.id === 'string') {
+    children = await blocksToHtml(client, block.id);
+  }
+
+  switch (type) {
+    case 'paragraph':
+      return `<p>${text || '<br />'}</p>`;
+    case 'heading_1':
+      return `<h1>${text}</h1>`;
+    case 'heading_2':
+      return `<h2>${text}</h2>`;
+    case 'heading_3':
+      return `<h3>${text}</h3>`;
+    case 'bulleted_list_item':
+    case 'numbered_list_item':
+      return `<li>${text}${children}</li>`;
+    case 'quote':
+      return `<blockquote>${text}${children}</blockquote>`;
+    case 'callout':
+      return `<blockquote>${text}${children}</blockquote>`;
+    case 'code':
+      return `<pre><code>${escapeHtml(richTextToPlain(data.rich_text))}</code></pre>`;
+    case 'image': {
+      const url = (data.file?.url ?? data.external?.url ?? '') as string;
+      const alt = escapeHtml(richTextToPlain(data.caption));
+      return url ? `<img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" />` : '';
+    }
+    case 'divider':
+      return '<hr />';
+    case 'toggle':
+      return `<details><summary>${text || '展开'}</summary>${children}</details>`;
+    default:
+      return text ? `<p>${text}</p>` : '';
+  }
+}
+
+// 一组 blocks → HTML；连续的 bulleted/numbered list 合并成 <ul>/<ol>
+async function blocksToHtml(client: Client, blockId: string): Promise<string> {
+  const blocks: RawRecord[] = [];
+  let cursor: string | undefined;
+
+  do {
+    const response = await client.blocks.children.list({
+      block_id: blockId,
+      start_cursor: cursor,
+      page_size: 100,
+    });
+    for (const result of response.results) {
+      blocks.push(result as unknown as RawRecord);
+    }
+    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
+  } while (cursor);
+
+  const out: string[] = [];
+  let i = 0;
+  while (i < blocks.length) {
+    const type = blocks[i].type as string;
+    if (type === 'bulleted_list_item' || type === 'numbered_list_item') {
+      const tag = type === 'bulleted_list_item' ? 'ul' : 'ol';
+      const items: string[] = [];
+      while (i < blocks.length && blocks[i].type === type) {
+        items.push(await blockToHtml(client, blocks[i]));
+        i++;
+      }
+      out.push(`<${tag}>${items.join('')}</${tag}>`);
+    } else {
+      out.push(await blockToHtml(client, blocks[i]));
+      i++;
+    }
+  }
+  return out.join('');
+}
+
+// 单篇文章详情：属性 + 正文 HTML
+export async function getPost(id: string): Promise<Post | null> {
+  const client = createNotionClient();
+  if (!client) return null;
+
+  try {
+    const pageResponse = await client.pages.retrieve({ page_id: id });
+    if (!isFullPage(pageResponse)) return null;
+
+    const page = pageResponse as unknown as RawRecord;
+
+    const properties = (page.properties ?? {}) as RawRecord;
+
+    const title = richTextToPlain((properties['标题'] as RawRecord | undefined)?.title);
+    const summary = richTextToPlain((properties['摘要'] as RawRecord | undefined)?.rich_text);
+
+    const tagsProperty = properties['标签'] as RawRecord | undefined;
+    const tags: string[] = [];
+    if (Array.isArray(tagsProperty?.multi_select)) {
+      for (const t of tagsProperty.multi_select as RawRecord[]) {
+        if (typeof t.name === 'string' && t.name) tags.push(t.name);
+      }
+    }
+
+    const coverProperty = properties['封面'] as RawRecord | undefined;
+    const coverFiles = Array.isArray(coverProperty?.files)
+      ? (coverProperty.files as RawRecord[])
+      : [];
+    const firstFile = coverFiles[0] as RawRecord | undefined;
+    const cover = firstFile?.file?.url ?? firstFile?.external?.url ?? null;
+
+    const date = (properties['日期'] as RawRecord | undefined)?.date?.start ?? null;
+
+    const contentHtml = await blocksToHtml(client, id);
+
+    return { id, title, tags, summary, cover, date, contentHtml };
+  } catch (error) {
+    console.warn('[notion] 读取文章详情失败：', error);
+    return null;
+  }
+}
