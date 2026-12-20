@@ -108,21 +108,23 @@ export default function Guestbook() {
         </div>
       </div>
 
-      {!loaded ? (
-        <div className="msg-empty">{lang === 'zh' ? '加载中…' : 'Loading…'}</div>
-      ) : messages.length === 0 ? (
-        <div className="msg-empty">{lang === 'zh' ? '还没有留言，来抢沙发～' : 'No messages yet — be the first!'}</div>
-      ) : (
-        messages.map((m) => (
-          <div key={m.id} className="message-item">
-            <div className="message-head">
-              <span className="message-name">{m.name}</span>
-              <span className="message-time">{fmtTime(m.created_at)}</span>
+      <div className="panel guestbook-list-panel">
+        {!loaded ? (
+          <div className="msg-empty">{lang === 'zh' ? '加载中…' : 'Loading…'}</div>
+        ) : messages.length === 0 ? (
+          <div className="msg-empty">{lang === 'zh' ? '还没有留言，来抢沙发～' : 'No messages yet — be the first!'}</div>
+        ) : (
+          messages.map((m) => (
+            <div key={m.id} className="message-item">
+              <div className="message-head">
+                <span className="message-name">{m.name}</span>
+                <span className="message-time">{fmtTime(m.created_at)}</span>
+              </div>
+              <div className="message-text">{m.content}</div>
             </div>
-            <div className="message-text">{m.content}</div>
-          </div>
-        ))
-      )}
+          ))
+        )}
+      </div>
     </>
   );
 }
