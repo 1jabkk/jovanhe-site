@@ -297,14 +297,6 @@ button {
     radial-gradient(800px 400px at 10% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%);
   opacity: var(--bg-opacity);
 }
-/* 首页（landing）背景固定：不受透明/模糊滑块影响 */
-[data-page="home"] .site-bg::after {
-  opacity: 1;
-}
-[data-page="home"] .site-bg-blur {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
 
 /* ============ 顶部导航（悬浮胶囊 + 移动端底部标签栏） ============ */
 .site-header {
