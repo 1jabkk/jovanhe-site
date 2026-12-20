@@ -277,7 +277,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: #0b0f1e url("/images/MAKEBUZ.webp") center / cover no-repeat;
+  background: #0b0f1e url("/images/dark-wallpaper.png") center / cover no-repeat;
 }
 /* 模糊遮罩层：只模糊背后壁纸，由「模糊度」滑块控制 */
 .site-bg-blur {
