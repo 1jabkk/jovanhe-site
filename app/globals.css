@@ -572,7 +572,7 @@ button {
   border-color: var(--line-strong);
   background: rgba(255, 255, 255, 0.12);
 }
-/* 圆形色盘：连续色相盘（点 / 拖选主色） */
+/* 圆形色盘：连续色相盘（点 / 拖选主色），照 color.ghhais.com 色境 */
 .hue-wheel {
   position: relative;
   width: 100%;
@@ -580,25 +580,40 @@ button {
   aspect-ratio: 1 / 1;
   height: auto;
   margin: 2px auto;
-  border-radius: 50%;
-  clip-path: circle(50% at 50% 50%);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
-  border: 2px solid var(--line);
-  background:
-    radial-gradient(closest-side, #fff 0%, rgba(255, 255, 255, 0) 100%),
-    conic-gradient(from 0deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 }
+/* 刻度环（最外圈刻度线，每 5 度一根） */
+.hue-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--line-strong) 0 0.4deg, transparent 0.4deg 5deg);
+  mask: radial-gradient(closest-side, transparent 96%, #000 96%);
+  pointer-events: none;
+}
+/* 色盘主体（内缩 4%，彩虹色相环 + 中心白饱和度渐变） */
+.hue-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff, transparent),
+    conic-gradient(from 0deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  pointer-events: none;
+}
+/* 光标：当前色实心 + 白边框 */
 .hue-wheel-knob {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
   border-radius: 50%;
-  background: #fff;
-  border: 2px solid rgba(0, 0, 0, 0.25);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.35);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(21, 23, 33, 0.44), 0 0 0 1px rgba(16, 19, 23, 0.4);
   pointer-events: none;
 }
 

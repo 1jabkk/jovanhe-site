@@ -27,9 +27,11 @@ export default function PersonalizePanel() {
   }
 
   const angle = (hue * Math.PI) / 180;
-  const radius = (sat / 100) * 42; // 半径占色盘的 42%
+  const radius = sat / 2; // 照 ghhais：光标从中心到容器边缘（sat=100 时到边）
   const knobX = 50 + radius * Math.sin(angle);
   const knobY = 50 - radius * Math.cos(angle);
+  // 光标颜色 = 当前选中色（HSV 明度 100 → HSL L = 50 + (100-sat)/2，中心白、边缘纯色）
+  const knobColor = `hsl(${hue}, ${sat}%, ${50 + (100 - sat) / 2}%)`;
 
   return (
     <section className="side-card panel">
@@ -51,7 +53,7 @@ export default function PersonalizePanel() {
           if (e.buttons & 1) pickFromEvent(e);
         }}
       >
-        <span className="hue-wheel-knob" style={{ left: `${knobX}%`, top: `${knobY}%` }} />
+        <span className="hue-wheel-knob" style={{ left: `${knobX}%`, top: `${knobY}%`, backgroundColor: knobColor }} />
       </div>
     </section>
   );
