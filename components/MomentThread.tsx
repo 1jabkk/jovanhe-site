@@ -7,6 +7,7 @@ import type { Moment } from '@/lib/types';
 import RelativeTime from './RelativeTime';
 import { useLang } from '@/components/LanguageProvider';
 import { useHoneypot } from '@/lib/useHoneypot';
+import { canSubmit, markSubmit } from '@/lib/submitCooldown';
 import { buildTree } from '@/lib/comments';
 import type { CommentRow, CommentNode } from '@/lib/comments';
 
@@ -49,6 +50,10 @@ export default function MomentThread({ moment }: { moment: Moment }) {
   const submit = async () => {
     const text = content.trim();
     if (!text || hit) return;
+    if (!canSubmit()) {
+      setMsg(lang === 'zh' ? '发布太频繁，请稍后再试' : 'Too frequent, please wait a moment');
+      return;
+    }
     setSubmitting(true);
     setMsg('');
     const parentId = target && target.kind === 'comment' ? target.id : null;
@@ -66,6 +71,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
       setSubmitting(false);
       return;
     }
+    markSubmit();
     setContent('');
     setName('');
     setWebsite('');

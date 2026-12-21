@@ -251,6 +251,13 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
+// 链接协议白名单：只放行 http/https/mailto，拦截 javascript:/data: 等危险协议
+export function safeHref(url: string): string | null {
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) return trimmed;
+  return null;
+}
+
 // 富文本 → 行内 HTML（bold/italic/code/删除线/链接）
 function richTextToHtml(rich: unknown): string {
   if (!Array.isArray(rich)) return '';
@@ -263,7 +270,8 @@ function richTextToHtml(rich: unknown): string {
       if (annotations?.italic) text = `<em>${text}</em>`;
       if (annotations?.code) text = `<code>${text}</code>`;
       if (annotations?.strikethrough) text = `<s>${text}</s>`;
-      if (it.href) text = `<a href="${escapeHtml(it.href)}" target="_blank" rel="noopener">${text}</a>`;
+      const href = safeHref(String(it.href ?? ''));
+      if (href) text = `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}</a>`;
       return text;
     })
     .join('');

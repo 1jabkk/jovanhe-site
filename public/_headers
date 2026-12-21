@@ -1,0 +1,4 @@
+# Cloudflare Pages 响应头（部署后生效）
+# 安全加固：Content Security Policy。若上线后某资源被拦，看浏览器控制台 CSP 报错，在对应 -src 里补域名。
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://tsyrsefpghgxfbpjykow.supabase.co https://*.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'

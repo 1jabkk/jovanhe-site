@@ -6,6 +6,7 @@ import { useLang } from '@/components/LanguageProvider';
 import { fmtTime, type Msg } from '@/lib/format';
 import { fetchMessages } from '@/lib/messages';
 import { useHoneypot } from '@/lib/useHoneypot';
+import { canSubmit, markSubmit } from '@/lib/submitCooldown';
 
 export default function Guestbook() {
   const { lang } = useLang();
@@ -30,6 +31,10 @@ export default function Guestbook() {
     const text = content.trim();
     if (!text) return;
     if (hit) return; // 蜜罐命中：静默丢弃
+    if (!canSubmit()) {
+      setFeedback(lang === 'zh' ? '提交太频繁，请稍后再试' : 'Too frequent, please wait a moment');
+      return;
+    }
     setSubmitting(true);
     setFeedback('');
 
@@ -42,6 +47,7 @@ export default function Guestbook() {
       setFeedback(lang === 'zh' ? '发送失败，请稍后再试' : 'Failed to send, try again later');
       console.warn('[guestbook] 提交失败：', error);
     } else {
+      markSubmit();
       setContent('');
       setFeedback(lang === 'zh' ? '已发送 ✓' : 'Sent ✓');
       await load();
