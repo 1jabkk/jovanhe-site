@@ -3,23 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import I18n from '@/components/I18n';
-
-interface Msg {
-  id: number;
-  name: string;
-  content: string;
-  created_at: string;
-}
-
-function fmtTime(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const dd = String(d.getDate()).padStart(2, '0');
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mi = String(d.getMinutes()).padStart(2, '0');
-  return `${mm}-${dd} ${hh}:${mi}`;
-}
+import { fmtTime, type Msg } from '@/lib/format';
 
 export default function RecentMessages() {
   const [messages, setMessages] = useState<Msg[]>([]);
