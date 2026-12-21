@@ -15,21 +15,3 @@ export interface Moment {
   content: string;
   date: string | null;
 }
-
-export interface Project {
-  id: string;
-  name: string;
-  description: string;
-  cover: string | null;
-  stack: string[];
-  link: string | null;
-  repo: string | null;
-  date: string | null;
-}
-
-export interface Message {
-  id: number;
-  name: string;
-  content: string;
-  created_at: string;
-}
