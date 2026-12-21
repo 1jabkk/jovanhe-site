@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useLang } from '@/components/LanguageProvider';
 import { fmtTime, type Msg } from '@/lib/format';
+import { fetchMessages } from '@/lib/messages';
+import { useHoneypot } from '@/lib/useHoneypot';
 
 export default function Guestbook() {
   const { lang } = useLang();
@@ -11,17 +13,12 @@ export default function Guestbook() {
   const [loaded, setLoaded] = useState(false);
   const [name, setName] = useState('');
   const [content, setContent] = useState('');
-  const [website, setWebsite] = useState(''); // 蜜罐：机器人会填
+  const { website, setWebsite, hit } = useHoneypot();
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('messages')
-      .select('id, name, content, created_at')
-      .order('created_at', { ascending: false })
-      .limit(50);
-    if (!error && data) setMessages(data as Msg[]);
+    setMessages(await fetchMessages(50));
     setLoaded(true);
   }, []);
 
@@ -32,7 +29,7 @@ export default function Guestbook() {
   const submit = async () => {
     const text = content.trim();
     if (!text) return;
-    if (website) return; // 蜜罐命中：静默丢弃
+    if (hit) return; // 蜜罐命中：静默丢弃
     setSubmitting(true);
     setFeedback('');
 

@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import type { Moment } from '@/lib/types';
 import RelativeTime from './RelativeTime';
 import { useLang } from '@/components/LanguageProvider';
+import { useHoneypot } from '@/lib/useHoneypot';
 
 interface CommentRow {
   id: number;
@@ -49,7 +50,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
   const [target, setTarget] = useState<ReplyTarget | null>(null);
   const [name, setName] = useState('');
   const [content, setContent] = useState('');
-  const [website, setWebsite] = useState('');
+  const { website, setWebsite, hit } = useHoneypot();
   const [submitting, setSubmitting] = useState(false);
   const [msg, setMsg] = useState('');
 
@@ -73,7 +74,7 @@ export default function MomentThread({ moment }: { moment: Moment }) {
 
   const submit = async () => {
     const text = content.trim();
-    if (!text || website.trim()) return;
+    if (!text || hit) return;
     setSubmitting(true);
     setMsg('');
     const parentId = target && target.kind === 'comment' ? target.id : null;

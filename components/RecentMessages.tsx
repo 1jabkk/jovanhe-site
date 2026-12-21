@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
 import I18n from '@/components/I18n';
 import { fmtTime, type Msg } from '@/lib/format';
+import { fetchMessages } from '@/lib/messages';
 
 export default function RecentMessages() {
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -12,12 +12,8 @@ export default function RecentMessages() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data, error } = await supabase
-        .from('messages')
-        .select('id, name, content, created_at')
-        .order('created_at', { ascending: false })
-        .limit(5);
-      if (!cancelled && !error && data) setMessages(data as Msg[]);
+      const msgs = await fetchMessages(5);
+      if (!cancelled) setMessages(msgs);
       if (!cancelled) setLoaded(true);
     })();
     return () => {
