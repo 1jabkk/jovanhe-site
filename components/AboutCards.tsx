@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from 'react';
 import type { SiteStats } from '@/lib/notion';
-import { getRunningDays } from '@/lib/site';
+import { getRunningDays, SITE_START } from '@/lib/site';
 import { useLang } from '@/components/LanguageProvider';
 
 interface AboutCardsProps {
@@ -140,7 +140,7 @@ export default function AboutCards({ stats }: AboutCardsProps) {
         <dl className="about-info">
           <div>
             <dt>{t('建站时间', 'Established')}</dt>
-            <dd>2026-11-01</dd>
+            <dd>{SITE_START}</dd>
           </div>
           <div>
             <dt>{t('内容来源', 'Content source')}</dt>
