@@ -7,36 +7,10 @@ import type { Moment } from '@/lib/types';
 import RelativeTime from './RelativeTime';
 import { useLang } from '@/components/LanguageProvider';
 import { useHoneypot } from '@/lib/useHoneypot';
-
-interface CommentRow {
-  id: number;
-  moment_id: string;
-  parent_id: number | null;
-  reply_to: string | null;
-  name: string;
-  content: string;
-  created_at: string;
-}
-
-interface CommentNode extends CommentRow {
-  children: CommentNode[];
-}
+import { buildTree } from '@/lib/comments';
+import type { CommentRow, CommentNode } from '@/lib/comments';
 
 type ReplyTarget = { kind: 'post' } | { kind: 'comment'; id: number; name: string };
-
-function buildTree(rows: CommentRow[]): CommentNode[] {
-  const map = new Map<number, CommentNode>();
-  for (const r of rows) map.set(r.id, { ...r, children: [] });
-  const roots: CommentNode[] = [];
-  for (const node of map.values()) {
-    if (node.parent_id != null && map.has(node.parent_id)) {
-      map.get(node.parent_id)!.children.push(node);
-    } else {
-      roots.push(node);
-    }
-  }
-  return roots;
-}
 
 function formatMomentDate(iso: string | null | undefined): string {
   if (!iso) return '';

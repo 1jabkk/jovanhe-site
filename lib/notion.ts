@@ -269,16 +269,11 @@ function richTextToHtml(rich: unknown): string {
     .join('');
 }
 
-// 单个 block → HTML（含递归子块）
-async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
+// 单个 block → HTML（纯函数：childrenHtml 是已渲染好的子块 HTML，网络拉取在调用方完成）
+export function blockToHtmlSync(block: RawRecord, childrenHtml: string): string {
   const type = block.type as string;
   const data = (block[type] ?? {}) as RawRecord;
   const text = richTextToHtml(data.rich_text);
-
-  let children = '';
-  if (block.has_children && typeof block.id === 'string') {
-    children = await blocksToHtml(client, block.id);
-  }
 
   switch (type) {
     case 'paragraph':
@@ -291,11 +286,11 @@ async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
       return `<h3>${text}</h3>`;
     case 'bulleted_list_item':
     case 'numbered_list_item':
-      return `<li>${text}${children}</li>`;
+      return `<li>${text}${childrenHtml}</li>`;
     case 'quote':
-      return `<blockquote>${text}${children}</blockquote>`;
+      return `<blockquote>${text}${childrenHtml}</blockquote>`;
     case 'callout':
-      return `<blockquote>${text}${children}</blockquote>`;
+      return `<blockquote>${text}${childrenHtml}</blockquote>`;
     case 'code':
       return `<pre><code>${escapeHtml(richTextToPlain(data.rich_text))}</code></pre>`;
     case 'image': {
@@ -306,16 +301,17 @@ async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
     case 'divider':
       return '<hr />';
     case 'toggle':
-      return `<details><summary>${text || '展开'}</summary>${children}</details>`;
+      return `<details><summary>${text || '展开'}</summary>${childrenHtml}</details>`;
     default:
       return text ? `<p>${text}</p>` : '';
   }
 }
 
-// 一组 blocks → HTML；连续的 bulleted/numbered list 合并成 <ul>/<ol>
-async function blocksToHtml(client: Client, blockId: string): Promise<string> {
-  const blocks = await fetchAllBlocks(client, blockId);
-
+// 一组 blocks → HTML（纯函数：render 把单个 block 渲染成 HTML，list 合并逻辑在此）
+export async function blocksToHtmlList(
+  blocks: RawRecord[],
+  render: (block: RawRecord) => Promise<string>,
+): Promise<string> {
   const out: string[] = [];
   let i = 0;
   while (i < blocks.length) {
@@ -324,16 +320,31 @@ async function blocksToHtml(client: Client, blockId: string): Promise<string> {
       const tag = type === 'bulleted_list_item' ? 'ul' : 'ol';
       const items: string[] = [];
       while (i < blocks.length && blocks[i].type === type) {
-        items.push(await blockToHtml(client, blocks[i]));
+        items.push(await render(blocks[i]));
         i++;
       }
       out.push(`<${tag}>${items.join('')}</${tag}>`);
     } else {
-      out.push(await blockToHtml(client, blocks[i]));
+      out.push(await render(blocks[i]));
       i++;
     }
   }
   return out.join('');
+}
+
+// 单个 block → HTML（含递归子块，需要网络拉取）
+async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
+  let children = '';
+  if (block.has_children && typeof block.id === 'string') {
+    children = await blocksToHtml(client, block.id);
+  }
+  return blockToHtmlSync(block, children);
+}
+
+// 一组 blocks → HTML；连续的 bulleted/numbered list 合并成 <ul>/<ol>
+async function blocksToHtml(client: Client, blockId: string): Promise<string> {
+  const blocks = await fetchAllBlocks(client, blockId);
+  return blocksToHtmlList(blocks, (b) => blockToHtml(client, b));
 }
 
 // 单篇文章详情：属性 + 正文 HTML
