@@ -37,61 +37,53 @@ function blockToText(block: RawRecord): string {
   return parts.join('');
 }
 
+// 分页拉取某个 block 的全部直接子块（收敛 countPageWords / getPageText / blocksToHtml 三处重复的分页循环）
+async function fetchAllBlocks(client: Client, blockId: string): Promise<RawRecord[]> {
+  const blocks: RawRecord[] = [];
+  let cursor: string | undefined;
+  do {
+    const response = await client.blocks.children.list({
+      block_id: blockId,
+      start_cursor: cursor,
+      page_size: 100,
+    });
+    for (const result of response.results) {
+      blocks.push(result as unknown as RawRecord);
+    }
+    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
+  } while (cursor);
+  return blocks;
+}
+
 // 按「非空白字符数」统计，中文场景更直观
 function countChars(text: string): number {
   return text.replace(/\s/g, '').length;
 }
 
 async function countPageWords(client: Client, blockId: string): Promise<number> {
+  const blocks = await fetchAllBlocks(client, blockId);
   let total = 0;
-  let cursor: string | undefined;
-
-  do {
-    const response = await client.blocks.children.list({
-      block_id: blockId,
-      start_cursor: cursor,
-      page_size: 100,
-    });
-
-    for (const result of response.results) {
-      const block = result as unknown as RawRecord;
-      total += countChars(blockToText(block));
-      if (block.has_children && typeof block.id === 'string') {
-        total += await countPageWords(client, block.id);
-      }
+  for (const block of blocks) {
+    total += countChars(blockToText(block));
+    if (block.has_children && typeof block.id === 'string') {
+      total += await countPageWords(client, block.id);
     }
-
-    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
-  } while (cursor);
-
+  }
   return total;
 }
 
 // 读取页面正文：blocks 纯文本，多段用换行连接（含嵌套子块，图片块取 caption）
 async function getPageText(client: Client, blockId: string): Promise<string> {
+  const blocks = await fetchAllBlocks(client, blockId);
   const lines: string[] = [];
-  let cursor: string | undefined;
-
-  do {
-    const response = await client.blocks.children.list({
-      block_id: blockId,
-      start_cursor: cursor,
-      page_size: 100,
-    });
-
-    for (const result of response.results) {
-      const block = result as unknown as RawRecord;
-      const text = blockToText(block);
-      if (text.trim()) lines.push(text);
-      if (block.has_children && typeof block.id === 'string') {
-        const childText = await getPageText(client, block.id);
-        if (childText.trim()) lines.push(childText);
-      }
+  for (const block of blocks) {
+    const text = blockToText(block);
+    if (text.trim()) lines.push(text);
+    if (block.has_children && typeof block.id === 'string') {
+      const childText = await getPageText(client, block.id);
+      if (childText.trim()) lines.push(childText);
     }
-
-    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
-  } while (cursor);
-
+  }
   return lines.join('\n');
 }
 
@@ -185,6 +177,33 @@ export async function getMoments(): Promise<Moment[]> {
   }
 }
 
+// 把 Notion 页面属性映射为 Post 字段（getPosts 列表与 getPost 详情共用，收敛 RawRecord 断言链）
+function mapPostProperties(page: RawRecord): Omit<Post, 'id' | 'contentHtml'> {
+  const properties = (page.properties ?? {}) as RawRecord;
+
+  const title = richTextToPlain((properties['标题'] as RawRecord | undefined)?.title);
+  const summary = richTextToPlain((properties['摘要'] as RawRecord | undefined)?.rich_text);
+
+  const tagsProperty = properties['标签'] as RawRecord | undefined;
+  const tags: string[] = [];
+  if (Array.isArray(tagsProperty?.multi_select)) {
+    for (const t of tagsProperty.multi_select as RawRecord[]) {
+      if (typeof t.name === 'string' && t.name) tags.push(t.name);
+    }
+  }
+
+  const coverProperty = properties['封面'] as RawRecord | undefined;
+  const coverFiles = Array.isArray(coverProperty?.files)
+    ? (coverProperty.files as RawRecord[])
+    : [];
+  const firstFile = coverFiles[0] as RawRecord | undefined;
+  const cover = firstFile?.file?.url ?? firstFile?.external?.url ?? null;
+
+  const date = (properties['日期'] as RawRecord | undefined)?.date?.start ?? null;
+
+  return { title, tags, summary, cover, date };
+}
+
 // 文章列表（随笔）：读「文章」库，只取「已发布」，按日期倒序
 export async function getPosts(): Promise<Post[]> {
   const client = createNotionClient();
@@ -211,30 +230,11 @@ export async function getPosts(): Promise<Post[]> {
       cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
     } while (cursor);
 
-    return pages.map((page) => {
-      const properties = (page.properties ?? {}) as RawRecord;
-
-      const title = richTextToPlain((properties['标题'] as RawRecord | undefined)?.title);
-      const summary = richTextToPlain((properties['摘要'] as RawRecord | undefined)?.rich_text);
-
-      const tagsProperty = properties['标签'] as RawRecord | undefined;
-      const tags = Array.isArray(tagsProperty?.multi_select)
-        ? (tagsProperty.multi_select as Array<{ name?: string }>)
-            .map((t) => t.name ?? '')
-            .filter(Boolean)
-        : [];
-
-      const coverProperty = properties['封面'] as RawRecord | undefined;
-      const coverFiles = Array.isArray(coverProperty?.files)
-        ? (coverProperty.files as RawRecord[])
-        : [];
-      const firstFile = coverFiles[0] as RawRecord | undefined;
-      const cover = firstFile?.file?.url ?? firstFile?.external?.url ?? null;
-
-      const date = (properties['日期'] as RawRecord | undefined)?.date?.start ?? null;
-
-      return { id: page.id as string, title, tags, summary, cover, date, contentHtml: '' };
-    });
+    return pages.map((page) => ({
+      id: page.id as string,
+      ...mapPostProperties(page),
+      contentHtml: '',
+    }));
   } catch (error) {
     console.warn('[notion] 读取文章列表失败：', error);
     return [];
@@ -314,20 +314,7 @@ async function blockToHtml(client: Client, block: RawRecord): Promise<string> {
 
 // 一组 blocks → HTML；连续的 bulleted/numbered list 合并成 <ul>/<ol>
 async function blocksToHtml(client: Client, blockId: string): Promise<string> {
-  const blocks: RawRecord[] = [];
-  let cursor: string | undefined;
-
-  do {
-    const response = await client.blocks.children.list({
-      block_id: blockId,
-      start_cursor: cursor,
-      page_size: 100,
-    });
-    for (const result of response.results) {
-      blocks.push(result as unknown as RawRecord);
-    }
-    cursor = response.has_more ? (response.next_cursor ?? undefined) : undefined;
-  } while (cursor);
+  const blocks = await fetchAllBlocks(client, blockId);
 
   const out: string[] = [];
   let i = 0;
@@ -360,31 +347,9 @@ export async function getPost(id: string): Promise<Post | null> {
 
     const page = pageResponse as unknown as RawRecord;
 
-    const properties = (page.properties ?? {}) as RawRecord;
-
-    const title = richTextToPlain((properties['标题'] as RawRecord | undefined)?.title);
-    const summary = richTextToPlain((properties['摘要'] as RawRecord | undefined)?.rich_text);
-
-    const tagsProperty = properties['标签'] as RawRecord | undefined;
-    const tags: string[] = [];
-    if (Array.isArray(tagsProperty?.multi_select)) {
-      for (const t of tagsProperty.multi_select as RawRecord[]) {
-        if (typeof t.name === 'string' && t.name) tags.push(t.name);
-      }
-    }
-
-    const coverProperty = properties['封面'] as RawRecord | undefined;
-    const coverFiles = Array.isArray(coverProperty?.files)
-      ? (coverProperty.files as RawRecord[])
-      : [];
-    const firstFile = coverFiles[0] as RawRecord | undefined;
-    const cover = firstFile?.file?.url ?? firstFile?.external?.url ?? null;
-
-    const date = (properties['日期'] as RawRecord | undefined)?.date?.start ?? null;
-
     const contentHtml = await blocksToHtml(client, id);
 
-    return { id, title, tags, summary, cover, date, contentHtml };
+    return { id, ...mapPostProperties(page), contentHtml };
   } catch (error) {
     console.warn('[notion] 读取文章详情失败：', error);
     return null;
