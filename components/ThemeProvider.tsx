@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { computeVars } from '@/lib/theme';
 
 export type Mode = 'dark' | 'light';
 
@@ -34,33 +35,10 @@ function clampNum(v: string | null, min: number, max: number, fallback: number) 
   return clamp(n, min, max);
 }
 
-// 色相 + 饱和度 + 明暗 → 主题主色。
-// 明度由明暗模式决定（深色用亮色、浅色用暗色），用户只挑「色相」和「饱和度」，
-// 这样既能在色盘任意区域自由选色，又不会把主色调到跟背景糊成一团。
-export function themeVars(hue: number, sat: number, mode: Mode): Record<string, string> {
-  const h = ((hue % 360) + 360) % 360;
-  const h2 = (h + 40) % 360;
-  const s = clamp(sat, 0, 100);
-  if (mode === 'light') {
-    return {
-      '--accent': `hsl(${h} ${s}% 62%)`,
-      '--accent-2': `hsl(${h2} ${s}% 50%)`,
-      '--grad': `linear-gradient(135deg, hsl(${h} ${s}% 58%), hsl(${h2} ${s}% 46%))`,
-      '--grad-soft': `linear-gradient(135deg, hsl(${h} ${s}% 58% / 0.9), hsl(${h2} ${s}% 46% / 0.9))`,
-      '--pink': `hsl(${(h + 30) % 360} ${s}% 58%)`,
-    };
-  }
-  return {
-    '--accent': `hsl(${h} ${s}% 78%)`,
-    '--accent-2': `hsl(${h2} ${s}% 84%)`,
-    '--grad': `linear-gradient(135deg, hsl(${h} ${s}% 72%), hsl(${h2} ${s}% 73%))`,
-    '--grad-soft': `linear-gradient(135deg, hsl(${h} ${s}% 72% / 0.9), hsl(${h2} ${s}% 73% / 0.9))`,
-    '--pink': `hsl(${(h + 30) % 360} ${s}% 80%)`,
-  };
-}
-
+// 主题主色公式已抽到 lib/theme.ts 的 computeVars（单一来源），
+// 见该文件；layout.tsx 的防闪烁内联脚本也用同一份源码生成。
 function applyTheme(mode: Mode, hue: number, sat: number) {
-  const vars = themeVars(hue, sat, mode);
+  const vars = computeVars(hue, sat, mode);
   for (const [k, v] of Object.entries(vars)) {
     document.documentElement.style.setProperty(k, v);
   }
