@@ -1,4 +1,5 @@
 import { getPost, getPosts } from '@/lib/notion';
+import PostComments from '@/components/PostComments';
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -22,7 +23,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="page-shell" style={{ maxWidth: '820px' }}>
-      <article className="prose" style={{ paddingTop: 0 }}>
+      <article className="prose panel post-panel">
         {post.cover && <img src={post.cover} alt={post.title} className="post-cover" />}
         <h1>{post.title}</h1>
         <div className="post-meta">
@@ -39,6 +40,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         </div>
         <div dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
       </article>
+      <PostComments postId={post.id} />
     </div>
   );
 }
