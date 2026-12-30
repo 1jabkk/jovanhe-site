@@ -4,7 +4,8 @@ import { useRef } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 import { useLang } from '@/components/LanguageProvider';
 
-export default function PersonalizePanel() {
+// 色盘 + 透明度/模糊度滑块（可复用：桌面侧栏卡片 + 移动端抽屉折叠下拉）
+export function PersonalizeControls() {
   const { hue, sat, setHue, setSat, bgOpacity, bgBlur, setBgOpacity, setBgBlur } = useTheme();
   const { lang } = useLang();
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -34,8 +35,7 @@ export default function PersonalizePanel() {
   const knobColor = `hsl(${hue}, ${sat}%, ${50 + (100 - sat) / 2}%)`;
 
   return (
-    <section className="side-card panel">
-      <div className="side-card-title">{lang === 'zh' ? '个性化' : 'Personalize'}</div>
+    <>
       <div
         ref={wheelRef}
         className="hue-wheel"
@@ -83,6 +83,17 @@ export default function PersonalizePanel() {
           <span className="drawer-slider-val">{bgBlur}px</span>
         </div>
       </div>
+    </>
+  );
+}
+
+// 桌面侧栏卡片版
+export default function PersonalizePanel() {
+  const { lang } = useLang();
+  return (
+    <section className="side-card panel">
+      <div className="side-card-title">{lang === 'zh' ? '个性化' : 'Personalize'}</div>
+      <PersonalizeControls />
     </section>
   );
 }

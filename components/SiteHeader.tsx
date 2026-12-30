@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTheme } from '@/components/ThemeProvider';
 import { useLang } from '@/components/LanguageProvider';
+import { PersonalizeControls } from '@/components/PersonalizePanel';
 
 const NAV_LABELS: Record<'zh' | 'en', Record<string, string>> = {
   zh: {
@@ -33,7 +34,7 @@ const navItems = [
   { href: '/about' },
 ];
 
-// 移动端底部标签栏（5 个；「关于」放入顶部菜单）
+// 移动端底部标签栏（6 个）
 const dockItems = [
   {
     href: '/',
@@ -79,6 +80,15 @@ const dockItems = [
       </svg>
     ),
   },
+  {
+    href: '/about',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+    ),
+  },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -121,6 +131,7 @@ const CloseIcon = (
 export default function SiteHeader() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [personalizeOpen, setPersonalizeOpen] = useState(false);
   const { mode, toggleMode } = useTheme();
   const { lang, toggleLang } = useLang();
   const isLight = mode === 'light';
@@ -220,6 +231,23 @@ export default function SiteHeader() {
                   </a>
                 ))}
               </nav>
+              <div className="nav-drawer-divider" />
+              <button
+                type="button"
+                className={personalizeOpen ? 'nav-drawer-link nav-drawer-personalize open' : 'nav-drawer-link nav-drawer-personalize'}
+                aria-expanded={personalizeOpen}
+                onClick={() => setPersonalizeOpen((v) => !v)}
+              >
+                <span>{lang === 'zh' ? '个性化' : 'Personalize'}</span>
+                <svg className="nav-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {personalizeOpen && (
+                <div className="nav-drawer-personalize-body">
+                  <PersonalizeControls />
+                </div>
+              )}
             </aside>
           </div>
         )}

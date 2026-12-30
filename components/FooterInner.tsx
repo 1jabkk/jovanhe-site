@@ -19,7 +19,10 @@ export default function FooterInner() {
       <div>
         <I18n zh="联系我：" en="Contact me: " />
         <a href="mailto:399104054@qq.com">399104054@qq.com</a> · GitHub{' '}
-        <a href="https://github.com/1jabkk">@1jabkk</a>
+        <a href="https://github.com/1jabkk">@1jabkk</a> ·{' '}
+        <a href="/guestbook">
+          <I18n zh="留言板" en="Guestbook" />
+        </a>
       </div>
       <div style={{ marginTop: '8px', fontSize: '12px', opacity: 0.85 }}>
         <I18n

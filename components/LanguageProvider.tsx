@@ -12,9 +12,12 @@ interface LangContextValue {
 
 const LangContext = createContext<LangContextValue | null>(null);
 
+// 兜底值：导航过渡等极端场景下可能短暂拿不到 Provider，返回中文默认值而非抛错
+const fallbackLang: LangContextValue = { lang: 'zh', setLang: () => {}, toggleLang: () => {} };
+
 export function useLang() {
   const ctx = useContext(LangContext);
-  if (!ctx) throw new Error('useLang 必须在 LanguageProvider 内使用');
+  if (!ctx) return fallbackLang;
   return ctx;
 }
 

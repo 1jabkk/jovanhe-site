@@ -1,140 +1,99 @@
 'use client';
 
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState } from 'react';
 import type { SiteStats } from '@/lib/notion';
 import { getRunningDays, SITE_START } from '@/lib/site';
 import { useLang } from '@/components/LanguageProvider';
 
 interface AboutCardsProps {
   stats: SiteStats | null;
+  momentCount: number;
 }
 
 function formatNumber(value: number): string {
   return value.toLocaleString('zh-CN');
 }
 
-export default function AboutCards({ stats }: AboutCardsProps) {
+export default function AboutCards({ stats, momentCount }: AboutCardsProps) {
   const { lang } = useLang();
   const t = (zh: string, en: string) => (lang === 'zh' ? zh : en);
-  const [profileOpen, setProfileOpen] = useState(false);
   const [runningDays, setRunningDays] = useState<number | null>(null);
 
   useEffect(() => {
     setRunningDays(getRunningDays());
   }, []);
 
-  const handleProfileClick = (event: MouseEvent<HTMLElement>) => {
-    const target = event.target as HTMLElement;
-    if (target.closest('button, a')) return;
-    if (window.getSelection()?.toString()) return;
-    setProfileOpen((open) => !open);
-  };
-
   return (
     <div className="about-bento">
-      {/* 个人档案（点卡片或按钮展开详情） */}
-      <section
-        className={`about-card about-card--profile${profileOpen ? ' is-open' : ''}`}
-        onClick={handleProfileClick}
-      >
-        <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('个人档案', 'Profile')}</h2>
-          </div>
-          <span className="about-pill">Jovan He</span>
-        </div>
-
-        <div className="about-profile">
-          <div className="about-profile-avatar">
-            <img src="/images/avatar.jpg" alt="Jovan He" />
-          </div>
-          <div className="about-profile-main">
+      <div className="about-top">
+        {/* 档案：像旧站 profile-panel（居中头像 + 姓名 + 座右铭 + 分隔线） */}
+        <section className="about-card about-card--profile">
+          <div className="about-profile">
+            <div className="about-profile-avatar">
+              <img src="/images/avatar.jpg" alt="Jovan He" />
+            </div>
             <p className="about-profile-name">Jovan He</p>
-            <p className="about-profile-tagline">
+            <p className="about-profile-quote">
+              {t('保持创造，无限进步', 'Keep creating, endless progress')}
+            </p>
+            <div className="about-line" aria-hidden="true" />
+          </div>
+        </section>
+
+        {/* 简介 + 运行统计：像旧站 bio-panel */}
+        <section className="about-card about-card--bio">
+          <h2 className="about-bio-heading">
+            {t('你好，我是 Jovan He', "Hi, I'm Jovan He")}
+          </h2>
+
+          <div className="about-bio">
+            <p>
               {t(
-                '我总向往远方，想亲眼见见书本里的世界',
-                'I always long for the distance, to see the world from books with my own eyes',
+                '你好，我是 Jovan He。这里是我的个人网站，用来记录文章、生活片段和正在做的事情。',
+                "Hi, I'm Jovan He. This is my personal site for articles, life moments, and the things I'm working on.",
               )}
             </p>
-            <div className="about-profile-chips">
-              <span className="about-chip">{t('大一', 'Freshman')}</span>
-              <span className="about-chip">{t('软件开发', 'Software Dev')}</span>
-              <span className="about-chip">{t('长沙', 'Changsha')}</span>
+            <p>
+              {t(
+                '如果你对这里的内容感兴趣，欢迎在留言板留下你的想法，或者通过页脚的联系方式找到我。',
+                'If anything here interests you, leave a note on the guestbook or find me through the footer.',
+              )}
+            </p>
+          </div>
+
+          <div className="about-stats">
+            <div className="about-stat">
+              <strong>{stats ? formatNumber(stats.postCount) : '—'}</strong>
+              <span>{t('文章', 'Posts')}</span>
+            </div>
+            <div className="about-stat">
+              <strong>{formatNumber(momentCount)}</strong>
+              <span>{t('动态', 'Moments')}</span>
+            </div>
+            <div className="about-stat">
+              <strong>{runningDays ?? '—'}</strong>
+              <span>{t('运行天数', 'Days running')}</span>
             </div>
           </div>
-        </div>
 
-        <div className="about-expand" id="about-profile-details" data-open={profileOpen}>
-          <div className="about-expand-inner">
-            <dl className="about-facts">
-              <div>
-                <dt>{t('生日', 'Birthday')}</dt>
-                <dd>2007.08.14</dd>
-              </div>
-              <div>
-                <dt>{t('爱好', 'Hobbies')}</dt>
-                <dd>{t('跑步 · 吉他 · 3D 建模', 'Running · Guitar · 3D modeling')}</dd>
-              </div>
-              <div>
-                <dt>{t('座右铭', 'Motto')}</dt>
-                <dd>{t('保持创造，无限进步', 'Keep creating, endless progress')}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
+          <p className="about-card-note">
+            {t('数据来自 Notion，随网站重建更新。', 'Data from Notion, refreshed on every build.')}
+          </p>
+        </section>
+      </div>
 
-        <button
-          type="button"
-          className="about-expand-btn"
-          aria-expanded={profileOpen}
-          aria-controls="about-profile-details"
-          onClick={() => setProfileOpen((open) => !open)}
-        >
-          <span>{profileOpen ? t('收起档案', 'Collapse') : t('展开档案', 'Expand')}</span>
-          <span className="about-expand-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </button>
-      </section>
-
-      {/* 运行统计 */}
-      <section className="about-card about-card--stats">
+      {/* 关于我（占位，后续更新） */}
+      <section className="about-card about-card--articles">
         <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('运行统计', 'Statistics')}</h2>
-          </div>
+          <h2 className="about-card-title">{t('关于我', 'About me')}</h2>
         </div>
-
-        <div className="about-stats">
-          <div className="about-stat">
-            <strong>{runningDays ?? '—'}</strong>
-            <span>{t('已运行天数', 'Days running')}</span>
-          </div>
-          <div className="about-stat">
-            <strong>{stats ? formatNumber(stats.postCount) : '—'}</strong>
-            <span>{t('文章（篇）', 'Posts')}</span>
-          </div>
-          <div className="about-stat">
-            <strong>{stats ? formatNumber(stats.totalWords) : '—'}</strong>
-            <span>{t('总字数（字）', 'Total words')}</span>
-          </div>
-          <div className="about-stat">
-            <strong className="about-stat-date">{stats?.latestPostDate ?? '—'}</strong>
-            <span>{t('最近发文', 'Latest post')}</span>
-          </div>
-        </div>
-
-        <p className="about-card-note">
-          {t('数据来自 Notion，随网站重建更新。', 'Data from Notion, refreshed on every build.')}
-        </p>
+        <p className="about-card-note">{t('内容更新中…', 'Coming soon…')}</p>
       </section>
 
       {/* 本站信息 */}
       <section className="about-card about-card--info">
         <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('本站信息', 'About this site')}</h2>
-          </div>
+          <h2 className="about-card-title">{t('这个网站', 'About this site')}</h2>
         </div>
 
         <dl className="about-info">
@@ -165,114 +124,6 @@ export default function AboutCards({ stats }: AboutCardsProps) {
           <span className="tag">Notion API</span>
           <span className="tag">Supabase</span>
           <span className="tag">Cloudflare Pages</span>
-        </div>
-      </section>
-
-      {/* 联系我 */}
-      <section className="about-card about-card--contact">
-        <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('联系我', 'Contact')}</h2>
-          </div>
-        </div>
-
-        <div className="about-contact-list">
-          <a href="mailto:399104054@qq.com" className="about-link-row">
-            <span className="about-link-label">{t('邮箱', 'Email')}</span>
-            <span className="about-link-value">399104054@qq.com</span>
-          </a>
-          <a
-            href="https://github.com/1jabkk"
-            target="_blank"
-            rel="noreferrer"
-            className="about-link-row"
-          >
-            <span className="about-link-label">GitHub</span>
-            <span className="about-link-value">
-              @1jabkk <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-          <a href="/guestbook" className="about-link-row">
-            <span className="about-link-label">{t('留言板', 'Guestbook')}</span>
-            <span className="about-link-value">
-              {t('给我留句话', 'Leave a message')} <span aria-hidden="true">→</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      {/* 坐标 */}
-      <section className="about-card about-card--place">
-        <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('坐标', 'Location')}</h2>
-          </div>
-        </div>
-
-        <div className="about-place">
-          <span className="about-place-pin" aria-hidden="true" />
-          <div className="about-place-text">
-            <strong>{t('长沙', 'Changsha')}</strong>
-            <p>{t('星城 · 湖南', 'Star City · Hunan')}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 关于本站 */}
-      <section className="about-card about-card--article about-card--site">
-        <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('关于本站', 'About this site')}</h2>
-          </div>
-          <span className="about-pill about-pill--dashed">{t('待补充', 'Coming soon')}</span>
-        </div>
-
-        <div className="about-placeholder">
-          <svg
-            className="about-placeholder-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-          </svg>
-          <p>
-            {t('等待更新中', 'Coming soon')}
-          </p>
-        </div>
-      </section>
-
-      {/* 关于我 */}
-      <section className="about-card about-card--article about-card--me">
-        <div className="about-card-head">
-          <div>
-            <h2 className="about-card-title">{t('关于我', 'About me')}</h2>
-          </div>
-          <span className="about-pill about-pill--dashed">{t('待补充', 'Coming soon')}</span>
-        </div>
-
-        <div className="about-placeholder">
-          <svg
-            className="about-placeholder-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-          </svg>
-          <p>
-            {t('等待更新中', 'Coming soon')}
-          </p>
         </div>
       </section>
     </div>
